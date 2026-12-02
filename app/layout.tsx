@@ -22,6 +22,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${redHat.variable} ${plexMono.variable} h-full scroll-smooth antialiased`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if (location.pathname === "/") { history.scrollRestoration = "manual"; addEventListener("pageshow", () => requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, 0))), { once: true }); }`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
