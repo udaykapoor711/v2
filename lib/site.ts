@@ -7,7 +7,6 @@ export const site = {
 }
 
 export const navLinks = [
-  { label: "How it works", href: "#workflow" },
   { label: "Features", href: "#features" },
   { label: "Training", href: "#lms" },
   { label: "Roof Copilot", href: "#copilot" },

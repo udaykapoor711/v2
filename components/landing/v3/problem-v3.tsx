@@ -1,5 +1,7 @@
+"use client"
+
+import { useState } from "react"
 import {
-  ArrowRight,
   CalendarDays,
   Check,
   ClipboardCheck,
@@ -37,23 +39,23 @@ const outcomes = [
 ]
 
 export function ProblemV3() {
+  const [selectedTool, setSelectedTool] = useState(fragments[0].tool)
+
   return (
-    <section id="problem" data-bg="#FCEFE4" className="relative py-24 sm:py-32">
+    <section id="problem" data-bg="#FCEFE4" className="relative isolate overflow-hidden py-24 sm:py-32">
+      <div aria-hidden className="pointer-events-none absolute -top-32 right-[-8rem] -z-10 size-[28rem] rounded-full bg-[radial-gradient(circle,rgb(243_112_33/0.12),transparent_68%)]" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-medium text-navy-900/55">The problem</p>
-          <h2 className="mt-3 text-4xl leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-navy-950 sm:text-6xl">
-            Jobs get lost in the gaps{" "}
-            <span className="relative inline-block whitespace-nowrap text-brand">between your tools.</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-navy-900/70">
-            The lead comes in by phone. The estimate lives in one app, the crew schedule in a group text, and the change
-            order on a clipboard. Every handoff is another chance to lose a detail, a signature, or a payment.
-          </p>
+        <div className="grid items-end gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+          <div>
+            <h2 className="mt-5 max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-[-0.04em] text-balance text-navy-950 sm:text-6xl">
+              <span className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700 motion-safe:[animation-fill-mode:backwards] inline-block">Jobs get lost in the gaps</span>{" "}
+              <span className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:delay-150 motion-safe:duration-700 motion-safe:[animation-fill-mode:backwards] relative inline-block text-brand">between your tools.</span>
+            </h2>
+          </div>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:mt-20 lg:grid-cols-2">
-          <div className="relative overflow-hidden rounded-[28px] bg-white p-6 ring-1 ring-navy-900/10 sm:p-10">
+        <div className="mt-12 grid gap-5 sm:mt-16 lg:grid-cols-2">
+          <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-5 motion-safe:delay-200 motion-safe:duration-700 motion-safe:[animation-fill-mode:backwards] relative overflow-hidden rounded-[28px] bg-white p-6 ring-1 ring-navy-900/10 sm:p-10">
             <p className="flex items-center gap-2 text-sm font-semibold text-navy-950">
               <span className="size-2 rounded-full bg-navy-900/30" />
               Today: five tools, no single record
@@ -65,26 +67,30 @@ export function ProblemV3() {
                 className="absolute top-6 bottom-6 left-7 border-l-2 border-dashed border-navy-900/15 sm:left-12"
               />
               {fragments.map(({ icon: Icon, tool, gap, className }) => (
-                <li
-                  key={tool}
-                  className={cn(
-                    "relative flex w-fit max-w-full items-center gap-3 rounded-2xl bg-(--page-bg) p-3 pr-5 shadow-[0_10px_24px_-14px_rgb(0_35_90/0.35)] ring-1 ring-navy-900/10",
-                    className
-                  )}
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-navy-900/60 ring-1 ring-navy-900/10">
-                    <Icon className="size-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-navy-950">{tool}</p>
-                    <p className="text-[13px] text-[#D1453B]">{gap}</p>
-                  </div>
+                <li key={tool} className={cn("relative w-fit max-w-full", className)}>
+                  <button
+                    type="button"
+                    aria-pressed={selectedTool === tool}
+                    onClick={() => setSelectedTool(tool)}
+                    className={cn(
+                      "flex w-full items-center gap-3 rounded-2xl bg-(--page-bg) p-3 pr-5 text-left shadow-[0_10px_24px_-14px_rgb(0_35_90/0.35)] ring-1 transition duration-300 ease-out hover:translate-x-1 hover:shadow-[0_16px_30px_-14px_rgb(0_35_90/0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none",
+                      selectedTool === tool ? "ring-brand/70" : "ring-navy-900/10"
+                    )}
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-navy-900/60 ring-1 ring-navy-900/10">
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-navy-950">{tool}</span>
+                      <span className="block text-[13px] text-[#D1453B]">{gap}</span>
+                    </span>
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="relative overflow-hidden rounded-[28px] bg-navy-950 p-6 text-white sm:p-10">
+          <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-5 motion-safe:delay-300 motion-safe:duration-700 motion-safe:[animation-fill-mode:backwards] relative overflow-hidden rounded-[28px] bg-navy-950 p-6 text-white sm:p-10">
             <div
               aria-hidden
               className="absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(circle,rgb(243_112_33/0.35),transparent_70%)]"
@@ -94,13 +100,18 @@ export function ProblemV3() {
               With RoofX: one job, start to finish
             </p>
 
-            <ol className="relative mt-8">
+            <div aria-live="polite" className="relative mt-6 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white/75">
+              <span className="font-semibold text-white">Selected gap: </span>
+              {fragments.find(({ tool }) => tool === selectedTool)?.gap}
+            </div>
+
+            <ol className="relative mt-6">
               {stages.map(({ icon: Icon, title, body }, i) => (
                 <li key={title} className="group relative flex gap-4 pb-6 last:pb-0">
                   {i < stages.length - 1 && (
                     <span aria-hidden className="absolute top-11 bottom-1 left-5 w-0.5 -translate-x-1/2 bg-brand/60" />
                   )}
-                  <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30">
+                  <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-lg shadow-brand/30 transition duration-300 group-hover:scale-110 group-hover:rotate-3">
                     <Icon className="size-5" />
                   </span>
                   <div className="flex min-w-0 flex-1 items-start justify-between gap-3 border-b border-white/10 pb-5 group-last:border-0 group-last:pb-0">
@@ -114,13 +125,6 @@ export function ProblemV3() {
               ))}
             </ol>
 
-            <a
-              href="#workflow"
-              className="group relative mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
-            >
-              See how the workflow fits together
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
           </div>
         </div>
 

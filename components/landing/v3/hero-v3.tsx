@@ -1,181 +1,171 @@
-import Image from "next/image"
 import {
   ArrowRight,
-  Bell,
+  ArrowUpRight,
   CalendarDays,
-  FilePen,
+  Check,
+  ClipboardCheck,
+  CloudSun,
   FileSignature,
   HardHat,
-  Mic,
-  Receipt,
+  MapPin,
+  Plus,
   Sparkles,
-  UserPlus,
-} from "lucide-react"
-import { cn } from "@/lib/utils"
-import { site } from "@/lib/site"
+  Users,
+} from "lucide-react";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
+import LineWaves from "@/components/LineWaves";
+import { DraggableHeroBadge } from "@/components/landing/v3/draggable-hero-badge";
+import { RotatingProductWord } from "@/components/landing/v3/rotating-product-word";
 
 const reveal =
-  "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:blur-in-sm motion-safe:duration-700 motion-safe:[animation-fill-mode:backwards]"
+  "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:blur-in-sm motion-safe:duration-700 motion-safe:[animation-fill-mode:backwards]";
 
-const notifications = [
-  { icon: UserPlus, title: "New insurance lead", body: "Hail damage · assigned to you", time: "Now" },
-  { icon: FileSignature, title: "Proposal signed", body: "Homeowner accepted the roof replacement scope", time: "2h" },
-  { icon: FilePen, title: "Change order sent", body: "CH-001 is waiting on Tom Wilson's signature", time: "20h" },
-]
-
-function Sticker({ className, children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <div
-      aria-hidden
-      className={cn(
-        "absolute z-20 hidden items-center justify-center shadow-[0_10px_24px_-8px_rgb(0_35_90/0.35)] ring-4 ring-white motion-safe:animate-float lg:flex",
-        className
-      )}
-    >
-      {children}
-    </div>
-  )
-}
+const jobs = [
+  { name: "Miller residence", detail: "Full replacement · Retail", color: "bg-brand" },
+  { name: "Oak Street homes", detail: "Storm repair · Insurance", color: "bg-[#7C5CFF]" },
+  { name: "Pinecrest duplex", detail: "Inspection scheduled", color: "bg-[#22A06B]" },
+];
 
 export function HeroV3() {
   return (
-    <section data-bg="#F6F5F1" className="relative isolate overflow-x-clip">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(60%_45%_at_50%_62%,rgb(243_112_33/0.16),transparent_70%),radial-gradient(40%_35%_at_20%_55%,rgb(0_120_200/0.10),transparent_70%)] mask-[linear-gradient(to_bottom,black_65%,transparent)]" />
+    <section id="top" data-bg="#F6F5F1" className="relative isolate overflow-hidden bg-cream">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <LineWaves
+          className="absolute inset-0"
+          color1="#F37021"
+          color2="#7C5CFF"
+          color3="#65B8D8"
+          lineCount={52}
+          lineWidth={1.1}
+          speed={0.2}
+          glow={0.3}
+          brightness={0.8}
+          highlight={0.3}
+          warpIntensity={0.55}
+          rotation={-18}
+          mouseInfluence={1.5}
+          lightMode
+          opacity={0.32}
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-cream/5 via-transparent to-cream/70" />
+      </div>
 
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(rgb(243_112_33/0.85)_0.9px,transparent_1.2px)] bg-size-[26px_26px] bg-position-[13px_13px] mask-[radial-gradient(ellipse_45%_32%_at_50%_26%,black_10%,transparent)]"
-      />
-
-      <div className="mx-auto max-w-7xl px-5 pt-30 text-center sm:px-8 sm:pt-36">
-        <p className={cn("text-sm font-medium text-navy-900/55", reveal)}>Built for roofing contractors</p>
-        <h1
-          className={cn(
-            "mx-auto mt-3 max-w-4xl text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.04em] text-balance text-navy-950 sm:text-7xl",
-            reveal,
-            "motion-safe:delay-100"
-          )}
-        >
-          The{" "}
-          <span className="relative inline-block bg-linear-to-r from-brand via-[#F0567A] to-[#7C5CFF] mr-3 bg-clip-text pr-1 text-transparent sm:mr-5">
-            AI-powered
-            <Sparkles aria-hidden className="absolute -top-3 -right-5 size-6 fill-[#7C5CFF] text-[#7C5CFF] sm:-top-4 sm:-right-7 sm:size-8" />
-          </span>{" "}
-          roofing CRM, from first lead to{" "}
-          <span className="relative inline-block whitespace-nowrap">
-            paid.
-            <svg
-              aria-hidden
-              viewBox="0 0 200 20"
-              preserveAspectRatio="none"
-              className="absolute -bottom-2 left-0 h-3 w-[92%] text-brand sm:-bottom-3 sm:h-4"
-            >
-              <path d="M3 14 C 50 4, 120 3, 197 9" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-            </svg>
-          </span>
-        </h1>
-        <div className={cn("mt-8", reveal, "motion-safe:delay-200")}>
-          <a
-            href={site.registerUrl}
-            className="group inline-flex h-12 items-center gap-2 rounded-full bg-brand pr-5 pl-6 text-[15px] font-semibold text-white shadow-lg shadow-brand/30 transition-colors hover:bg-brand-hover"
+      <div className="mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-5 pt-28 pb-20 sm:px-8 sm:pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:pt-36">
+        <div className="relative z-10 max-w-xl">
+          <p className={cn("mb-6 inline-flex items-center gap-2 rounded-full border border-navy-900/10 bg-white/70 px-3.5 py-2 text-xs font-semibold tracking-wide text-navy-900/70 backdrop-blur", reveal)}>
+            <span className="size-2 rounded-full bg-brand" />
+            Roofing CRM &amp; field operations
+          </p>
+          <h1
+            className={cn(
+              "text-[2.75rem] leading-[1.02] font-extrabold tracking-[-0.045em] text-navy-950 text-balance sm:text-6xl xl:text-7xl",
+              reveal,
+              "motion-safe:delay-100",
+            )}
           >
-            Create your account
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
+            One{" "}
+            <span className="relative inline-block bg-linear-to-r from-brand via-[#F0567A] to-[#7C5CFF] bg-clip-text pr-1 text-transparent">
+              AI-powered
+              <Sparkles aria-hidden className="absolute -top-2 -right-4 size-5 fill-[#7C5CFF] text-[#7C5CFF] sm:-top-3 sm:-right-5 sm:size-6" />
+            </span>
+            <br /> roofing CRM
+            <br /> for your <span className="text-brand"><RotatingProductWord /></span>
+          </h1>
+          <p className={cn("mt-6 max-w-lg text-base leading-relaxed text-navy-900/70 sm:text-lg", reveal, "motion-safe:delay-200")}>
+            Keep leads, jobs, crews, and customers moving together — from the first call to the final invoice.
+          </p>
+          <div className={cn("mt-8 flex flex-wrap items-center gap-4", reveal, "motion-safe:delay-300")}>
+            <a
+              href={site.registerUrl}
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-brand pr-5 pl-6 text-[15px] font-semibold text-white shadow-lg shadow-brand/30 transition-colors hover:bg-brand-hover"
+            >
+              Create your account
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </div>
+          <div className={cn("mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-navy-900/60", reveal, "motion-safe:delay-500")}>
+            <span className="inline-flex items-center gap-2"><Check className="size-4 text-[#22A06B]" /> Built for roofing teams</span>
+            <span className="inline-flex items-center gap-2"><Check className="size-4 text-[#22A06B]" /> One connected workspace</span>
+          </div>
         </div>
-      </div>
 
-      <div className={cn("relative mx-auto mt-14 max-w-7xl px-5 sm:mt-20 sm:px-8", reveal, "motion-safe:delay-300")}>
-        <Sticker className="-top-[6%] left-[9%] size-16 -rotate-12 rounded-full bg-navy-900 text-white">
-          <HardHat className="size-8" />
-        </Sticker>
-        <Sticker className="-top-[7%] right-[13%] rotate-6 rounded-xl bg-brand px-3.5 py-2 text-white [animation-delay:-2s]">
-          <span className="text-center text-sm leading-none font-black tracking-tight uppercase">
-            Lead
-            <br />
-            to paid
-          </span>
-        </Sticker>
-        <Sticker className="top-[10%] right-[2%] size-16 rotate-12 rounded-full bg-[#7C5CFF] text-white [animation-delay:-4s]">
-          <Mic className="size-7" />
-        </Sticker>
-        <Sticker className="top-[40%] right-[4%] size-12 -rotate-6 rounded-2xl bg-[#D7EEFA] text-navy-900 [animation-delay:-1s]">
-          <CalendarDays className="size-6" />
-        </Sticker>
-        <Sticker className="-bottom-[5%] left-[40%] -rotate-3 rounded-xl bg-white px-3 py-2 text-navy-950 ring-navy-900 [animation-delay:-3s]">
-          <span className="text-center text-sm leading-none font-black uppercase">
-            <span className="text-brand">5</span> jobs
-            <br />
-            not 50 tabs
-          </span>
-        </Sticker>
-        <Sticker className="bottom-[4%] left-[6%] size-14 rotate-[18deg] rounded-full bg-[#22A06B] text-white [animation-delay:-5s]">
-          <Receipt className="size-7" />
-        </Sticker>
-
-        <div className="relative mx-auto max-w-4xl">
-          <div className="rounded-[22px] bg-navy-950 p-2 shadow-[0_50px_100px_-30px_rgb(0_19_56/0.55)] ring-1 ring-navy-900/20">
-            <Image
-              src="/screens/00-dashboard.png"
-              alt="RoofX owner dashboard showing revenue, active and scheduled jobs, the work sequence pipeline, recent jobs, upcoming appointments, and recent activity"
-              width={3420}
-              height={1760}
-              sizes="(min-width: 1024px) 896px, 100vw"
-              preload
-              className="h-auto w-full rounded-[15px]"
-            />
-          </div>
-
-          <div aria-hidden className="absolute top-[14%] -left-[22%] hidden w-80 xl:block">
-            <p className="mb-2.5 flex items-center gap-1.5 pl-1 text-xs font-medium text-navy-900/60">
-              <Bell className="size-3.5 fill-brand text-brand" />
-              RoofX notifications
-            </p>
-            <ul className="space-y-2">
-              {notifications.map(({ icon: Icon, title, body, time }) => (
-                <li
-                  key={title}
-                  className="flex gap-3 rounded-2xl bg-white/80 p-3 shadow-[0_12px_30px_-12px_rgb(0_35_90/0.3)] ring-1 ring-navy-900/10 backdrop-blur-xl"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
-                    <Icon className="size-4.5" />
-                  </span>
-                  <div className="min-w-0 flex-1 text-left">
-                    <p className="flex items-baseline justify-between gap-2 text-sm font-semibold text-navy-950">
-                      {title}
-                      <span className="text-[11px] font-normal text-navy-900/45">{time}</span>
-                    </p>
-                    <p className="text-[13px] leading-snug text-navy-900/65">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div aria-hidden className="absolute -right-[18%] bottom-[8%] hidden w-80 lg:block xl:-right-[22%]">
-            <div className="flex items-center gap-3 rounded-3xl bg-navy-950 p-4 pr-3 text-left text-white shadow-[0_24px_50px_-16px_rgb(0_19_56/0.6)]">
-              <div className="flex-1">
-                <div className="flex gap-1">
-                  <span className="size-2 rounded-full bg-brand" />
-                  <span className="size-2 rounded-full bg-brand" />
-                  <span className="size-2 rounded-full bg-brand" />
-                  <span className="size-2 rounded-full bg-white/25" />
-                </div>
-                <p className="mt-2.5 text-[15px] leading-snug font-medium">
-                  141 invoices. 6 drafts still haven&rsquo;t gone out — want me to send them?
-                </p>
-              </div>
-              <Image src="/screens/copilot-avatar.png" alt="" width={96} height={96} className="size-20 shrink-0 rounded-2xl bg-sky-surface" />
+        <div className={cn("relative mx-auto w-full max-w-[620px] lg:ml-auto", reveal, "motion-safe:delay-300")}>
+          <div aria-hidden className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(243_112_33/0.14),transparent)] blur-2xl" />
+          <DraggableHeroBadge className="-top-7 left-[12%] -rotate-6">
+            <div className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-navy-950 shadow-xl shadow-navy-900/10 ring-1 ring-navy-900/5">
+              <span className="grid size-8 place-items-center rounded-xl bg-brand/10 text-brand"><HardHat className="size-4" /></span>
+              Built for roofers
             </div>
-            <p className="mt-2 flex items-center justify-end gap-1.5 pr-1 text-xs font-medium text-navy-900/60">
-              <span className="size-2 rounded-sm bg-brand" />
+          </DraggableHeroBadge>
+          <DraggableHeroBadge className="-right-2 top-[21%] rotate-6">
+            <div className="flex items-center gap-2 rounded-2xl bg-navy-950 px-3 py-2.5 text-sm font-semibold text-white shadow-xl shadow-navy-900/20 sm:px-4 sm:py-3">
+              <Image src="/screens/copilot-avatar.png" alt="" width={32} height={32} className="size-8 rounded-full bg-white/10 object-contain" />
               Roof Copilot
-            </p>
+            </div>
+          </DraggableHeroBadge>
+
+          <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/85 shadow-[0_36px_90px_-35px_rgb(0_19_56/0.38)] backdrop-blur-xl">
+            <div className="flex items-center justify-between border-b border-navy-900/8 px-5 py-4 sm:px-6">
+              <div>
+                <p className="text-sm font-bold text-navy-950">Your work, in motion</p>
+                <p className="mt-0.5 text-xs text-navy-900/50">Tuesday, June 18 · 8:42 AM</p>
+              </div>
+              <button type="button" aria-label="Add a job" className="grid size-9 place-items-center rounded-full bg-brand text-white shadow-md shadow-brand/25 transition-transform hover:scale-105"><Plus className="size-4" /></button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 px-4 py-4 sm:gap-3 sm:px-6">
+              <div className="rounded-2xl bg-[#FFF5EC] p-3.5 sm:p-4">
+                <p className="text-[11px] font-semibold text-navy-900/55">Active jobs</p>
+                <p className="mt-1 text-2xl font-extrabold tracking-tight text-navy-950">24</p>
+                <p className="mt-1 text-[11px] font-semibold text-[#22A06B]">+3 this week</p>
+              </div>
+              <div className="rounded-2xl bg-[#F2F0FF] p-3.5 sm:p-4">
+                <p className="text-[11px] font-semibold text-navy-900/55">New leads</p>
+                <p className="mt-1 text-2xl font-extrabold tracking-tight text-navy-950">08</p>
+                <p className="mt-1 text-[11px] font-semibold text-[#7C5CFF]">5 need follow-up</p>
+              </div>
+              <div className="rounded-2xl bg-[#EAF7F2] p-3.5 sm:p-4">
+                <p className="text-[11px] font-semibold text-navy-900/55">Completed</p>
+                <p className="mt-1 text-2xl font-extrabold tracking-tight text-navy-950">12</p>
+                <p className="mt-1 text-[11px] font-semibold text-[#22A06B]">This month</p>
+              </div>
+            </div>
+
+            <div className="px-4 pb-5 sm:px-6">
+              <div className="mb-3 flex items-center justify-between">
+                <p className="text-sm font-bold text-navy-950">Today&apos;s jobs</p>
+                <span className="text-xs font-semibold text-brand">View schedule</span>
+              </div>
+              <div className="space-y-2.5">
+                {jobs.map((job, index) => (
+                  <div key={job.name} className="group flex items-center gap-3 rounded-2xl border border-navy-900/7 bg-white p-3 transition-all hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-md hover:shadow-navy-900/5">
+                    <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl text-white", job.color)}>
+                      {index === 0 ? <ClipboardCheck className="size-5" /> : index === 1 ? <FileSignature className="size-5" /> : <CalendarDays className="size-5" />}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-bold text-navy-950">{job.name}</p>
+                      <p className="mt-0.5 truncate text-xs text-navy-900/55">{job.detail}</p>
+                    </div>
+                    <span className="hidden items-center gap-1 text-[11px] font-semibold text-navy-900/45 sm:flex"><MapPin className="size-3" /> Nearby</span>
+                    <ArrowUpRight className="size-4 text-navy-900/35 transition-colors group-hover:text-brand" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-navy-900/8 bg-[#FAFBFD] px-5 py-3.5 sm:px-6">
+              <div className="flex items-center gap-2 text-xs font-semibold text-navy-900/65"><CloudSun className="size-4 text-brand" /> Clear skies all day</div>
+              <div className="flex -space-x-2" aria-label="Three team members">
+                <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-[#D7EEFA] text-[9px] font-bold text-navy-900">JM</span>
+                <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-[#FFE0CC] text-[9px] font-bold text-navy-900">AL</span>
+                <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-[#E5DFFF] text-[9px] font-bold text-navy-900"><Users className="size-3" /></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      <div className="h-24 sm:h-32" />
     </section>
-  )
+  );
 }
