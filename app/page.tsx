@@ -4,6 +4,7 @@ import { ProblemV3 } from "@/components/landing/v3/problem-v3"
 import { WorkflowV3 } from "@/components/landing/v3/workflow-v3"
 import { CapabilitiesV3 } from "@/components/landing/v3/capabilities-v3"
 import { LearningV3 } from "@/components/landing/v3/learning-v3"
+import { FooterV3 } from "@/components/landing/v3/footer-v3"
 import { ScrollBackground } from "@/components/landing/v3/scroll-background"
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <CapabilitiesV3 />
         <LearningV3 />
       </main>
+      <FooterV3 />
     </>
   )
 }
