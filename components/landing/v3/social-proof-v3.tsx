@@ -11,7 +11,7 @@ const clients = [
 
 export function SocialProofV3() {
   return (
-    <section aria-label="Customer proof" className="relative isolate overflow-hidden bg-[#F7F8FA] py-16 sm:py-24">
+    <section aria-label="Customer proof" className="relative isolate overflow-hidden bg-white py-16 sm:py-24">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,rgb(0_35_90/0.055)_1px,transparent_1.2px)] bg-size-[24px_24px]" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <ul aria-label="Sample customer logos" className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

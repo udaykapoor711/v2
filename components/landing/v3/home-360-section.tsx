@@ -34,7 +34,7 @@ function Hub() {
 
 export function Home360Section() {
   return (
-    <section id="roofx-360" data-bg="#FFF8EC" className="relative isolate overflow-hidden bg-[#FFF8EC] py-20 sm:py-28">
+    <section id="roofx-360" data-bg="#FFFFFF" className="relative isolate overflow-hidden bg-white py-20 sm:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,rgb(0_35_90/0.055)_1px,transparent_1.2px)] bg-size-[24px_24px]" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <header className="mx-auto max-w-3xl text-center">
