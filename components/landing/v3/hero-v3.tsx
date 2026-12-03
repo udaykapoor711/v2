@@ -4,18 +4,16 @@ import {
   CalendarDays,
   Check,
   ClipboardCheck,
-  CloudSun,
   FileSignature,
   HardHat,
   MapPin,
   Plus,
   Sparkles,
-  Users,
 } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
-import LineWaves from "@/components/LineWaves";
+import { DotGridBackground } from "@/components/landing/v3/dot-grid-background";
 import { DraggableHeroBadge } from "@/components/landing/v3/draggable-hero-badge";
 import { RotatingProductWord } from "@/components/landing/v3/rotating-product-word";
 
@@ -31,26 +29,7 @@ const jobs = [
 export function HeroV3() {
   return (
     <section id="top" data-bg="#F6F5F1" className="relative isolate overflow-hidden bg-cream">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <LineWaves
-          className="absolute inset-0"
-          color1="#F37021"
-          color2="#7C5CFF"
-          color3="#65B8D8"
-          lineCount={52}
-          lineWidth={1.1}
-          speed={0.2}
-          glow={0.3}
-          brightness={0.8}
-          highlight={0.3}
-          warpIntensity={0.55}
-          rotation={-18}
-          mouseInfluence={1.5}
-          lightMode
-          opacity={0.32}
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-cream/5 via-transparent to-cream/70" />
-      </div>
+      <DotGridBackground />
 
       <div className="mx-auto grid min-h-[680px] max-w-7xl items-center gap-12 px-5 pt-28 pb-20 sm:px-8 sm:pt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:pt-36">
         <div className="relative z-10 max-w-xl">
@@ -93,14 +72,14 @@ export function HeroV3() {
 
         <div className={cn("relative mx-auto w-full max-w-[620px] lg:ml-auto", reveal, "motion-safe:delay-300")}>
           <div aria-hidden className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(243_112_33/0.14),transparent)] blur-2xl" />
-          <DraggableHeroBadge className="-top-7 left-[12%] -rotate-6">
-            <div className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-navy-950 shadow-xl shadow-navy-900/10 ring-1 ring-navy-900/5">
+          <DraggableHeroBadge className="top-3 left-1/2 -translate-x-1/2">
+            <div className="motion-safe:animate-float flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-navy-950 shadow-xl shadow-navy-900/10 ring-1 ring-navy-900/5">
               <span className="grid size-8 place-items-center rounded-xl bg-brand/10 text-brand"><HardHat className="size-4" /></span>
               Built for roofers
             </div>
           </DraggableHeroBadge>
-          <DraggableHeroBadge className="-right-2 top-[21%] rotate-6">
-            <div className="flex items-center gap-2 rounded-2xl bg-navy-950 px-3 py-2.5 text-sm font-semibold text-white shadow-xl shadow-navy-900/20 sm:px-4 sm:py-3">
+          <DraggableHeroBadge className="right-3 bottom-3">
+            <div className="motion-safe:animate-float flex items-center gap-2 rounded-2xl bg-navy-950 px-3 py-2.5 text-sm font-semibold text-white shadow-xl shadow-navy-900/20 sm:px-4 sm:py-3" style={{ animationDelay: "1.4s" }}>
               <Image src="/screens/copilot-avatar.png" alt="" width={32} height={32} className="size-8 rounded-full bg-white/10 object-contain" />
               Roof Copilot
             </div>
@@ -155,12 +134,13 @@ export function HeroV3() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-navy-900/8 bg-[#FAFBFD] px-5 py-3.5 sm:px-6">
-              <div className="flex items-center gap-2 text-xs font-semibold text-navy-900/65"><CloudSun className="size-4 text-brand" /> Clear skies all day</div>
+            <div className="flex items-center justify-start border-t border-navy-900/8 bg-[#FAFBFD] px-5 py-3.5 sm:px-6">
               <div className="flex -space-x-2" aria-label="Three team members">
                 <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-[#D7EEFA] text-[9px] font-bold text-navy-900">JM</span>
                 <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-[#FFE0CC] text-[9px] font-bold text-navy-900">AL</span>
-                <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-[#E5DFFF] text-[9px] font-bold text-navy-900"><Users className="size-3" /></span>
+                <span className="size-7 overflow-hidden rounded-full border-2 border-white bg-[#E5DFFF]">
+                  <Image src="/screens/copilot-avatar.png" alt="" width={28} height={28} className="size-full object-cover" />
+                </span>
               </div>
             </div>
           </div>

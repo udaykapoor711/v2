@@ -5,6 +5,7 @@ import { ArrowRight, BookOpenText, Check, ClipboardList, Search } from "lucide-r
 import { HeaderV3 } from "@/components/landing/v3/header-v3"
 import { FooterV3 } from "@/components/landing/v3/footer-v3"
 import { site } from "@/lib/site"
+import { DotGridBackground } from "@/components/landing/v3/dot-grid-background"
 
 export const roofCopilotMetadata: Metadata = {
   title: "Roof Copilot — AI Assistant for Roofing Teams | RoofX",
@@ -23,7 +24,7 @@ export function RoofCopilotPage() {
       <HeaderV3 />
       <main className="flex-1 bg-[#F6F5F1] pt-20">
         <section className="relative isolate overflow-hidden py-20 sm:py-28">
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_20%,rgb(243_112_33/0.14),transparent_40%),radial-gradient(rgb(0_35_90/0.05)_0.8px,transparent_1px)] bg-size-[auto,22px_22px]" />
+          <DotGridBackground />
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-navy-900 ring-1 ring-navy-900/10"><span className="size-2 rounded-full bg-brand" /> AI assistance for roofing operations</p>

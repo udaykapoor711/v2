@@ -31,7 +31,7 @@ export function RoofCopilotDemo() {
   const [view, setView] = useState<"chat" | "history">("chat")
   const [stream, setStream] = useState<{ id: number; fullText: string; index: number } | null>(null)
   const nextMessageId = useRef(0)
-  const conversationEnd = useRef<HTMLDivElement>(null)
+  const conversationRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!stream) return
@@ -48,7 +48,10 @@ export function RoofCopilotDemo() {
   }, [stream])
 
   useEffect(() => {
-    conversationEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" })
+    // Scroll only the chat panel — scrollIntoView would also scroll the page.
+    const container = conversationRef.current
+    if (!container || messages.length === 0) return
+    container.scrollTop = container.scrollHeight
   }, [messages])
 
   function sendPrompt(prompt: string) {
@@ -103,7 +106,7 @@ export function RoofCopilotDemo() {
         </div>
       ) : (
         <>
-          <div aria-live="polite" className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-7">
+          <div ref={conversationRef} aria-live="polite" className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-7">
             {messages.length === 0 ? <div className="flex flex-1 flex-col justify-center">
               <h3 className="mb-5 text-xl font-bold tracking-tight text-navy-950 sm:text-2xl">What can I help you with?</h3>
               <div className="grid gap-3 sm:grid-cols-2">{prompts.map(({ title, detail, icon: Icon, prompt, color }) => <button key={title} type="button" onClick={() => sendPrompt(prompt)} className="flex min-h-[82px] items-center gap-3 rounded-2xl border border-navy-900/10 bg-white p-3 text-left transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:p-4"><span className={`grid size-11 shrink-0 place-items-center rounded-xl ${color}`}><Icon aria-hidden className="size-5" /></span><span><span className="block text-sm font-bold text-navy-950 sm:text-base">{title}</span><span className="mt-0.5 block text-xs text-navy-900/55 sm:text-sm">{detail}</span></span></button>)}</div>
@@ -114,7 +117,6 @@ export function RoofCopilotDemo() {
                 {message.role === "user" && <span aria-hidden className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-brand text-[10px] font-bold text-white">YOU</span>}
               </div>
             ))}
-            <div ref={conversationEnd} />
           </div>
           {messages.length === 0 && <div className="shrink-0 px-5 pb-3 text-center text-xs text-navy-900/45 sm:px-7">Choose a prompt to start a conversation</div>}
           <div className="shrink-0 border-t border-navy-900/8 px-4 pt-3 pb-4 sm:px-5 sm:pt-4">
@@ -125,7 +127,6 @@ export function RoofCopilotDemo() {
               <Paperclip aria-hidden className="hidden size-4 shrink-0 text-navy-900/40 sm:block" />
               <button type="submit" disabled={!draft.trim() || Boolean(stream)} aria-label="Send message" className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-[#F7D2BC] sm:size-10"><Send aria-hidden className="size-4" /></button>
             </form>
-            <p className="mt-2 text-center text-[10px] leading-relaxed text-navy-900/40">Demo uses sample responses. Capabilities vary by account and enabled workflows.</p>
           </div>
         </>
       )}

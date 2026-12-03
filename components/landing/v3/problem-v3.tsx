@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import {
+  ArrowLeftRight,
   CalendarDays,
   Check,
   ClipboardCheck,
@@ -10,6 +11,7 @@ import {
   FileSpreadsheet,
   FileText,
   MessagesSquare,
+  PanelsTopLeft,
   Receipt,
   Search,
   UserPlus,
@@ -33,9 +35,9 @@ const stages = [
 ]
 
 const outcomes = [
-  "Less switching between tools",
-  "Clear handoffs from office to field",
-  "Homeowners kept in the loop",
+  { icon: PanelsTopLeft, text: "Less switching between tools" },
+  { icon: ArrowLeftRight, text: "Clear handoffs from office to field" },
+  { icon: MessagesSquare, text: "Homeowners kept in the loop" },
 ]
 
 export function ProblemV3() {
@@ -129,10 +131,10 @@ export function ProblemV3() {
         </div>
 
         <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[15px] font-medium text-navy-900/75">
-          {outcomes.map((o) => (
-            <li key={o} className="flex items-center gap-2">
-              <ClipboardCheck aria-hidden className="size-4.5 text-brand" />
-              {o}
+          {outcomes.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-2">
+              <Icon aria-hidden className="size-4.5 text-brand" />
+              {text}
             </li>
           ))}
         </ul>

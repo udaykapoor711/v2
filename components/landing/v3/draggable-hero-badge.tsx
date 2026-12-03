@@ -3,7 +3,21 @@
 import { useRef, useState, type PointerEvent, type ReactNode, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
 
-type DragOrigin = { pointerX: number; pointerY: number; offsetX: number; offsetY: number };
+type DragOrigin = {
+  pointerX: number;
+  pointerY: number;
+  offsetX: number;
+  offsetY: number;
+  badgeRect: DOMRect;
+  boundsRect: DOMRect;
+};
+
+function clampOffset(rect: DOMRect, bounds: DOMRect, x: number, y: number) {
+  return {
+    x: Math.min(bounds.right - rect.right, Math.max(bounds.left - rect.left, x)),
+    y: Math.min(bounds.bottom - rect.bottom, Math.max(bounds.top - rect.top, y)),
+  };
+}
 
 export function DraggableHeroBadge({
   className,
@@ -17,21 +31,29 @@ export function DraggableHeroBadge({
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.button !== 0) return;
+    const bounds = event.currentTarget.parentElement?.getBoundingClientRect();
+    if (!bounds) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     dragOrigin.current = {
       pointerX: event.clientX,
       pointerY: event.clientY,
       offsetX: offset.x,
       offsetY: offset.y,
+      badgeRect: event.currentTarget.getBoundingClientRect(),
+      boundsRect: bounds,
     };
   }
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     if (!dragOrigin.current) return;
-    setOffset({
-      x: dragOrigin.current.offsetX + event.clientX - dragOrigin.current.pointerX,
-      y: dragOrigin.current.offsetY + event.clientY - dragOrigin.current.pointerY,
-    });
+    const { pointerX, pointerY, offsetX, offsetY, badgeRect, boundsRect } = dragOrigin.current;
+    const delta = clampOffset(
+      badgeRect,
+      boundsRect,
+      event.clientX - pointerX,
+      event.clientY - pointerY,
+    );
+    setOffset({ x: offsetX + delta.x, y: offsetY + delta.y });
   }
 
   function onPointerEnd() {
@@ -49,7 +71,10 @@ export function DraggableHeroBadge({
     const move = moves[event.key];
     if (!move) return;
     event.preventDefault();
-    setOffset((current) => ({ x: current.x + move.x, y: current.y + move.y }));
+    const bounds = event.currentTarget.parentElement?.getBoundingClientRect();
+    if (!bounds) return;
+    const delta = clampOffset(event.currentTarget.getBoundingClientRect(), bounds, move.x, move.y);
+    setOffset((current) => ({ x: current.x + delta.x, y: current.y + delta.y }));
   }
 
   return (

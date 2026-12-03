@@ -1,168 +1,14 @@
-"use client"
-
-import { useState } from "react"
-import { ArrowDown, ArrowRight, CalendarDays, Check, ClipboardList, House, WalletCards } from "lucide-react"
+import type { ReactNode } from "react"
+import { ArrowRight, CalendarDays, Check, ClipboardList, House, WalletCards } from "lucide-react"
 import Link from "next/link"
-
-const featureGroups = [
-  {
-    id: "crm-sales",
-    number: "01",
-    title: "CRM and sales operations",
-    intro: "Keep customer conversations, project details, and the path to a signed proposal together.",
-    features: [
-      "Retail and insurance lead management",
-      "Customer, property, and project records",
-      "Project requirements, assigned reps, urgency, and damage details",
-      "Lead tasks and follow-ups",
-      "Project inspections and inspection checklists",
-      "Project tracking across lead, proposal, production, and completion stages",
-      "Proposal creation and editing",
-      "Estimate templates and quote line-item management",
-      "Insurance-scope quote details and proposal payment schedules",
-      "Purchase orders and work orders",
-      "Change orders with homeowner review and signature flow",
-      "Commission rules and discount-code management",
-    ],
-  },
-  {
-    id: "field-operations",
-    number: "02",
-    title: "Scheduling and field operations",
-    intro: "Coordinate appointments and job execution with the details teams need at each stage.",
-    features: [
-      "Calendar views for appointments, jobs, tasks, and inspections",
-      "Create, edit, view, and reschedule appointments; record appointment results",
-      "Appointment file uploads and checklists",
-      "Scheduled job detail management",
-      "Job tasks and completion checklists",
-      "Purchase-order and work-order tracking",
-      "Work-order inspection photos",
-      "Work Sequence pipeline views by operational stage",
-      "Purchase and work orders connected to proposals and jobs",
-    ],
-  },
-  {
-    id: "finance",
-    number: "03",
-    title: "Finance and billing",
-    intro: "Follow billing and payment activity, and manage subscription and seat workflows.",
-    features: [
-      "Invoice listing, creation, editing, sending, and payment collection",
-      "Vendor bills, invoice details, and payment records",
-      "Billing history",
-      "Subscription plan overview and plan changes",
-      "Seat usage, seat purchasing, and seat release flows",
-      "Subscription cancel and resume, including scheduled changes",
-      "Retail and insurance payment-schedule configuration",
-    ],
-  },
-  {
-    id: "workforce-access",
-    number: "04",
-    title: "Workforce and access control",
-    intro: "Set up the right workspace and access for employees, managers, and subcontractors.",
-    features: [
-      "Employee onboarding during organization setup",
-      "Employee listing, creation, editing, role assignment, and status management",
-      "Seat allocation awareness for employee management",
-      "Roles and permission configuration",
-      "Role-aware dashboards and permission-filtered navigation",
-      "Separate subcontractor invitation, setup, login, and dashboard experience",
-      "Subcontractor job and work-order visibility",
-      "Subcontractor profile and notification pages",
-    ],
-  },
-  {
-    id: "homeowners",
-    number: "05",
-    title: "Customer and homeowner experiences",
-    intro: "Give customers a clear place to review documents and follow project progress.",
-    features: [
-      "Homeowner proposal review links",
-      "Quote selection, signature capture, and accept/reject workflow",
-      "Homeowner change-order review and signature flow",
-      "Customer project portal for proposals, scheduled jobs, change orders, and invoices",
-      "Invoice and payment-detail visibility",
-      "Customer contact-us form",
-      "Client-facing project and job status visibility",
-    ],
-  },
-  {
-    id: "learning",
-    number: "06",
-    title: "Integrated learning management",
-    intro: "Organize learning content, practice, assessments, and progress in the team workspace.",
-    features: [
-      "Course management and creation",
-      "Course categories, details, modules, and content organization",
-      "Module knowledge tests and final assessments",
-      "Mock-call scenario configuration and management",
-      "Trainee My Learning workspace, course progression, and assessment submission",
-      "Trainee assessment review and employee/trainee progress surfaces",
-      "Voice-based mock-call practice",
-      "Role- and permission-controlled LMS management and learning access",
-    ],
-  },
-  {
-    id: "ai",
-    number: "07",
-    title: "AI capabilities",
-    intro: "Use AI assistance in supported CRM and learning workflows, with review controls for proposed actions.",
-    features: [
-      "Roof Copilot conversational CRM assistant",
-      "Context-aware assistance based on supported page and record context",
-      "AI-assisted lead lookup and operational requests",
-      "AI-surfaced action cards with explicit approve and cancel controls",
-      "Conversation and activity history, plus file attachments in assistant requests",
-      "Knowledge-source selection and cards",
-      "Voice-to-text with browser speech recognition or audio transcription fallback",
-      "API-provided lead intelligence score, explanation, urgency, summary, and recommended action",
-      "AI-assisted LMS multiple-choice question generation",
-      "AI-assisted course-module script generation and regeneration",
-      "Real-time AI voice mock-call training through the ElevenLabs conversation client",
-    ],
-  },
-  {
-    id: "administration",
-    number: "08",
-    title: "Company administration and configuration",
-    intro: "Configure company details, operating preferences, reusable content, and catalogs.",
-    features: [
-      "Company profile, documents, tax details, referral channels, and work calendar",
-      "Insurance provider and appointment-result configuration",
-      "Customer and job flags; checklist configuration",
-      "Customer communication templates, estimate templates, and task templates",
-      "Trade and work-type catalog; trade scripts and snippets",
-      "Measurement attributes; supplier, material, and labor catalogs",
-      "Retail and insurance payment-schedule settings",
-      "Recycle bin management",
-    ],
-  },
-  {
-    id: "platform",
-    number: "09",
-    title: "Platform and connected experiences",
-    intro: "A responsive web app with role-aware routes and integrations used across workflows.",
-    features: [
-      "Role-aware responsive web application",
-      "CRM, manager, staff, subcontractor, trainee, and customer-facing routes",
-      "Theme-aware Material UI interface",
-      "Media and file uploads in relevant workflows",
-      "Google Maps integration for address and location surfaces",
-      "Browser-based calling and communication integration surfaces",
-      "Stripe checkout and billing integration surfaces",
-      "Public homeowner and client links for proposal and project visibility",
-    ],
-  },
-]
+import { DotGridBackground } from "@/components/landing/v3/dot-grid-background"
+import { CapabilityBento, CapabilityFlow, CapabilityIndex } from "@/components/landing/v3/capabilities-sections"
 
 export function CapabilitiesV3() {
-  const [expanded, setExpanded] = useState<string | null>(featureGroups[0].id)
-
   return (
-    <section id="capabilities" data-bg="#FCEFE4" className="relative scroll-mt-20 overflow-hidden pb-24 sm:pb-32">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42rem] bg-[radial-gradient(ellipse_at_75%_25%,rgb(243_112_33/0.13),transparent_48%)]" />
+    <div id="capabilities" className="scroll-mt-20">
+    <section data-bg="#FCEFE4" className="relative isolate overflow-hidden">
+      <DotGridBackground />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="relative grid items-center gap-12 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:pb-24">
           <div className="max-w-xl">
@@ -211,73 +57,31 @@ export function CapabilitiesV3() {
           </div>
         </div>
 
-        <div className="relative">
-          <div id="feature-list" className="mx-auto max-w-5xl scroll-mt-28">
-          </div>
-          <div className="mx-auto max-w-5xl space-y-3">
-            {featureGroups.map(({ id, number, title, intro, features }) => (
-              <section id={id} key={id} className="scroll-mt-28 overflow-hidden rounded-[22px] border border-navy-900/10 bg-white transition-shadow duration-300 hover:shadow-[0_14px_40px_-28px_rgb(0_19_56/0.35)] motion-reduce:transition-none">
-                <button
-                  type="button"
-                  aria-expanded={expanded === id}
-                  aria-controls={`${id}-content`}
-                  onClick={() => setExpanded(expanded === id ? null : id)}
-                  className="flex w-full items-center justify-between gap-5 p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand sm:p-7"
-                >
-                  <span className="flex items-start gap-4 sm:items-center">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#FFF3EA] text-xs font-extrabold text-brand">{number}</span>
-                    <span>
-                      <span className="block text-lg font-extrabold tracking-tight text-navy-950 sm:text-2xl">{title}</span>
-                      <span className="mt-1 block max-w-2xl text-sm leading-relaxed text-navy-900/60">{intro}</span>
-                    </span>
-                  </span>
-                  <ArrowDown aria-hidden className={`size-5 shrink-0 text-navy-900/50 transition-transform duration-300 ${expanded === id ? "rotate-180" : ""} motion-reduce:transition-none`} />
-                </button>
-                <div
-                  id={`${id}-content`}
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${expanded === id ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                >
-                  <div className="overflow-hidden">
-                    <ul className="grid gap-x-8 gap-y-3 border-t border-navy-900/8 px-5 py-5 sm:grid-cols-2 sm:px-7 sm:py-6">
-                      {features.map((feature) => (
-                        <li key={feature} className="flex gap-3 text-sm leading-relaxed text-navy-900/75">
-                          <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />{feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </section>
-            ))}
-          </div>
-
-          <aside className="mx-auto mt-8 max-w-5xl rounded-[24px] border border-brand/20 bg-[#FFF8F2] p-6 sm:p-9">
-            <p className="text-xs font-bold tracking-[0.18em] text-brand">DETAILS TO CONFIRM</p>
-            <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-navy-950">A few specifics depend on your plan and setup.</h3>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-900/65">Confirm these details with the RoofX team before relying on them for a purchasing or operational decision.</p>
-            <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {[
-                "Exact plan contents, pricing, and LMS entitlement",
-                "Production AI model/provider and data-retention behavior",
-                "Backend workflow rules, notifications, and automation",
-                "Real-time customer and field synchronization guarantees",
-                "Production availability of each integration",
-                "Accuracy and scope of generated inspection-analysis results",
-              ].map((item) => <li key={item} className="flex gap-3 text-sm leading-relaxed text-navy-900/75"><span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-navy-900/35" />{item}</li>)}
-            </ul>
-          </aside>
-
-          <div className="mx-auto mt-10 flex max-w-5xl flex-col items-start justify-between gap-4 rounded-2xl bg-navy-950 p-6 text-white sm:flex-row sm:items-center sm:px-8">
-            <div>
-              <p className="text-lg font-bold">Want to see how it fits your team?</p>
-              <p className="mt-1 text-sm text-white/65">Explore the platform or get started with RoofX.</p>
-            </div>
-            <Link href="/roof-copilot" className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover">
-              Explore RoofX AI <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
       </div>
+    </section>
+    <DotSection><CapabilityFlow /></DotSection>
+    <DotSection><CapabilityBento /></DotSection>
+    <DotSection className="pt-16 pb-24 sm:pt-20 sm:pb-32">
+      <CapabilityIndex />
+      <div className="mt-16 flex flex-col items-start justify-between gap-4 rounded-2xl bg-navy-950 p-6 text-white sm:flex-row sm:items-center sm:px-8">
+        <div>
+          <p className="text-lg font-bold">Want to see how it fits your team?</p>
+          <p className="mt-1 text-sm text-white/65">Explore the platform or get started with RoofX.</p>
+        </div>
+        <Link href="/roof-copilot" className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover">
+          Explore RoofX AI <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
+    </DotSection>
+    </div>
+  )
+}
+
+function DotSection({ children, className = "py-16 sm:py-20" }: { children: ReactNode; className?: string }) {
+  return (
+    <section className={`relative isolate overflow-hidden px-5 sm:px-8 ${className}`}>
+      <DotGridBackground glow={false} interactive={false} />
+      <div className="mx-auto max-w-7xl">{children}</div>
     </section>
   )
 }

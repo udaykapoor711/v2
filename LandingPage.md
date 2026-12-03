@@ -49,18 +49,18 @@ websites or editorial content.
 
 ### Core functionality
 
-| Area | What the frontend supports | Status |
-| --- | --- | --- |
-| CRM and customer pipeline | Retail and insurance leads, customer records, lead tasks, lead details, and project tracking | Implemented in frontend; records and automation are API-dependent |
-| Scheduling and field work | Calendar views for appointments, jobs, tasks, and inspections; job schedules, tasks, checklists, and change orders | Implemented in frontend; API-dependent |
-| Estimates and proposals | Proposal creation and viewing, insurance-scope quote details, purchase orders, work orders, customer previews, and digital-signature request screens | Implemented in frontend; sending, signature capture, and record persistence depend on backend/services |
-| Finance | Invoices, vendor bills, commissions, payment schedules, and billing-related settings | Implemented in frontend; some report areas are placeholders |
-| Workforce | Employee and subcontractor management, profiles, invitations, and a separate subcontractor experience | Implemented in frontend; workflows depend on API |
-| Customer-facing portals | Homeowner proposal/change-order experiences and client views for projects, invoices, schedules, and warranties | Implemented in frontend; public links and data authorization depend on backend |
-| Learning and training | Course authoring/management, assessments, mock-call configuration, trainee courses, and trainee assessments | Implemented in frontend; actual training content and assessment behavior depend on API |
-| Administration | Company details, roles/permissions, supplier/material/labor catalogs, templates, operational workflow, payment schedules, and subscription/seat management | Implemented in frontend; settings and billing are API-dependent |
-| AI assistance | Roof Copilot chat, contextual CRM requests, action cards, conversation/activity history, attachments, knowledge-source cards, and voice-to-text input | UI and API client implemented; AI runtime/model/tool behavior is backend-dependent |
-| Lead intelligence | UI for an AI score, explanation, and recommended action from lead intelligence data | API data is mapped/displayed; scoring model and availability are not in this repository |
+| Area                      | What the frontend supports                                                                                                                                 | Status                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| CRM and customer pipeline | Retail and insurance leads, customer records, lead tasks, lead details, and project tracking                                                               | Implemented in frontend; records and automation are API-dependent                                      |
+| Scheduling and field work | Calendar views for appointments, jobs, tasks, and inspections; job schedules, tasks, checklists, and change orders                                         | Implemented in frontend; API-dependent                                                                 |
+| Estimates and proposals   | Proposal creation and viewing, insurance-scope quote details, purchase orders, work orders, customer previews, and digital-signature request screens       | Implemented in frontend; sending, signature capture, and record persistence depend on backend/services |
+| Finance                   | Invoices, vendor bills, commissions, payment schedules, and billing-related settings                                                                       | Implemented in frontend; some report areas are placeholders                                            |
+| Workforce                 | Employee and subcontractor management, profiles, invitations, and a separate subcontractor experience                                                      | Implemented in frontend; workflows depend on API                                                       |
+| Customer-facing portals   | Homeowner proposal/change-order experiences and client views for projects, invoices, schedules, and warranties                                             | Implemented in frontend; public links and data authorization depend on backend                         |
+| Learning and training     | Course authoring/management, assessments, mock-call configuration, trainee courses, and trainee assessments                                                | Implemented in frontend; actual training content and assessment behavior depend on API                 |
+| Administration            | Company details, roles/permissions, supplier/material/labor catalogs, templates, operational workflow, payment schedules, and subscription/seat management | Implemented in frontend; settings and billing are API-dependent                                        |
+| AI assistance             | Roof Copilot chat, contextual CRM requests, action cards, conversation/activity history, attachments, knowledge-source cards, and voice-to-text input      | UI and API client implemented; AI runtime/model/tool behavior is backend-dependent                     |
+| Lead intelligence         | UI for an AI score, explanation, and recommended action from lead intelligence data                                                                        | API data is mapped/displayed; scoring model and availability are not in this repository                |
 
 ### Built-In LMS: A Separate Learning Workspace
 
@@ -136,15 +136,15 @@ how broadly the assistant's backend tools are enabled.
 
 ### Primary audiences and ideal customer profiles
 
-| Audience | Likely profile | Product value visible in the app |
-| --- | --- | --- |
-| Roofing/contractor business owner | Small or growing organization overseeing pipeline, staff, jobs, and financial operations | Owner dashboard, CRM, reporting, workforce, company settings, role configuration, and plan/seat management |
-| Office or operations manager | Coordinates appointments, jobs, resources, customer communication, and office staff | Calendar, work sequence, tasks, proposals, materials, templates, and operational settings |
-| Sales representative / estimator | Manages leads, inspections, appointments, quotes, and customer decisions | Lead pipeline, lead intelligence display, inspection flows, proposal and quote tools, and assistant entry point |
-| Field or project staff | Needs assigned work, schedules, job context, checklists, and customer/project details | Staff dashboard, job schedules, tasks, inspections, and project detail routes |
-| Subcontractor | Receives and completes assigned work, maintains profile, and checks notices | Separate login/profile, jobs, work orders, and notifications |
-| Homeowner / client | Reviews project information and makes decisions without using the internal CRM | Proposal and change-order views, project/job schedule, invoice, warranty, and contact pages |
-| Trainer / trainee | Creates or completes employee learning and assessment workflows | Course management, assessments, mock-call configuration, trainee dashboard, and course/assessment pages |
+| Audience                          | Likely profile                                                                           | Product value visible in the app                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Roofing/contractor business owner | Small or growing organization overseeing pipeline, staff, jobs, and financial operations | Owner dashboard, CRM, reporting, workforce, company settings, role configuration, and plan/seat management      |
+| Office or operations manager      | Coordinates appointments, jobs, resources, customer communication, and office staff      | Calendar, work sequence, tasks, proposals, materials, templates, and operational settings                       |
+| Sales representative / estimator  | Manages leads, inspections, appointments, quotes, and customer decisions                 | Lead pipeline, lead intelligence display, inspection flows, proposal and quote tools, and assistant entry point |
+| Field or project staff            | Needs assigned work, schedules, job context, checklists, and customer/project details    | Staff dashboard, job schedules, tasks, inspections, and project detail routes                                   |
+| Subcontractor                     | Receives and completes assigned work, maintains profile, and checks notices              | Separate login/profile, jobs, work orders, and notifications                                                    |
+| Homeowner / client                | Reviews project information and makes decisions without using the internal CRM           | Proposal and change-order views, project/job schedule, invoice, warranty, and contact pages                     |
+| Trainer / trainee                 | Creates or completes employee learning and assessment workflows                          | Course management, assessments, mock-call configuration, trainee dashboard, and course/assessment pages         |
 
 The repository does not define a minimum company size, geography, supported
 trades beyond the roofing emphasis, or a validated ICP. "Roofing and related
@@ -338,16 +338,16 @@ tables, cards, filters, dialogs, drawers, and a persistent navigation shell.
 The main brand palette is deep navy and orange with pale blue/gray surfaces,
 status colors, and occasional secondary accents.
 
-| Token / style | Current implementation evidence |
-| --- | --- |
-| Primary navy | `#00235A` |
-| Secondary navy/blue | `#1F3E71` |
-| Brand/action orange | `#F37021` with darker hover orange `#E55A1A` |
-| Pale blue surface | `#F0F9FD` |
-| General page background | `#F9F9F9` |
-| Primary typeface | Red Hat Display |
-| Common control/card radius | About 10 px in the shared theme |
-| Component library | Material UI with Emotion styling |
+| Token / style              | Current implementation evidence              |
+| -------------------------- | -------------------------------------------- |
+| Primary navy               | `#00235A`                                    |
+| Secondary navy/blue        | `#1F3E71`                                    |
+| Brand/action orange        | `#F37021` with darker hover orange `#E55A1A` |
+| Pale blue surface          | `#F0F9FD`                                    |
+| General page background    | `#F9F9F9`                                    |
+| Primary typeface           | Red Hat Display                              |
+| Common control/card radius | About 10 px in the shared theme              |
+| Component library          | Material UI with Emotion styling             |
 
 Red Hat Display is referenced from Google Fonts and bundled font assets exist.
 The site title in `index.html` is "Statewide Roofing Specialist," while legal
@@ -389,15 +389,15 @@ No competitor research or named comparison is present in the repository. The
 following is a category-level positioning guide, not a verified market
 comparison.
 
-| Capability | Traditional website CMS | RoofX frontend evidence |
-| --- | --- | --- |
-| Public website/page authoring | Common CMS purpose | Not evidenced |
-| Editorial content workflow | Common CMS purpose | Not the primary product workflow |
-| Contractor CRM records | Usually requires extensions/integrations | Leads, customers, appointments, proposals, jobs, invoices, and related modules |
-| Field operations and workforce | Often outside a CMS | Scheduling, work orders, tasks, subcontractor and staff experiences |
-| Homeowner/client project views | Often custom-built | Dedicated customer/homeowner routes are present |
-| Conversational AI over operations | Varies by platform | Roof Copilot interface is present; backend AI/tooling is not included in this repo |
-| Lead scoring/intelligence | Not a core CMS function | UI consumes AI-related lead fields from the API |
+| Capability                        | Traditional website CMS                  | RoofX frontend evidence                                                            |
+| --------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| Public website/page authoring     | Common CMS purpose                       | Not evidenced                                                                      |
+| Editorial content workflow        | Common CMS purpose                       | Not the primary product workflow                                                   |
+| Contractor CRM records            | Usually requires extensions/integrations | Leads, customers, appointments, proposals, jobs, invoices, and related modules     |
+| Field operations and workforce    | Often outside a CMS                      | Scheduling, work orders, tasks, subcontractor and staff experiences                |
+| Homeowner/client project views    | Often custom-built                       | Dedicated customer/homeowner routes are present                                    |
+| Conversational AI over operations | Varies by platform                       | Roof Copilot interface is present; backend AI/tooling is not included in this repo |
+| Lead scoring/intelligence         | Not a core CMS function                  | UI consumes AI-related lead fields from the API                                    |
 
 The strongest defensible differentiation is **vertical workflow breadth**:
 the software is organized around contractor/roofing operations rather than
@@ -447,15 +447,15 @@ No explicit product roadmap or confirmed planned-feature list was found.
 
 ### Integrations and supported platforms
 
-| Integration | Evidence and boundary |
-| --- | --- |
-| RoofX backend API | Required for application data, authentication, assistant, billing, and most business operations; API implementation is not in this repository |
-| Stripe | Checkout/subscription and seat-billing flows are represented in frontend and legal copy; actual account configuration and payment operations are backend/provider-dependent |
-| Telnyx | Runtime WebRTC browser-calling client and call controls are present; credentials and call control are API-dependent. Legal copy also mentions SMS and call recording, but verify production availability |
-| Google Maps | Google Maps React package and map/address-autofill components are present; requires a configured Maps key |
-| Browser speech recognition / MediaRecorder | Used for assistant dictation/transcription depending on browser support; requires microphone permission and network/API availability |
-| ElevenLabs | Named in the legal subprocessor text and present as a dependency, but runtime use was not established in the inspected frontend |
-| Calendar, video, and media packages | FullCalendar and Video.js/HLS dependencies support calendar/media UI; individual provider/data integrations should be confirmed before listing externally |
+| Integration                                | Evidence and boundary                                                                                                                                                                                    |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RoofX backend API                          | Required for application data, authentication, assistant, billing, and most business operations; API implementation is not in this repository                                                            |
+| Stripe                                     | Checkout/subscription and seat-billing flows are represented in frontend and legal copy; actual account configuration and payment operations are backend/provider-dependent                              |
+| Telnyx                                     | Runtime WebRTC browser-calling client and call controls are present; credentials and call control are API-dependent. Legal copy also mentions SMS and call recording, but verify production availability |
+| Google Maps                                | Google Maps React package and map/address-autofill components are present; requires a configured Maps key                                                                                                |
+| Browser speech recognition / MediaRecorder | Used for assistant dictation/transcription depending on browser support; requires microphone permission and network/API availability                                                                     |
+| ElevenLabs                                 | Named in the legal subprocessor text and present as a dependency, but runtime use was not established in the inspected frontend                                                                          |
+| Calendar, video, and media packages        | FullCalendar and Video.js/HLS dependencies support calendar/media UI; individual provider/data integrations should be confirmed before listing externally                                                |
 
 ### Security and privacy
 
@@ -542,7 +542,7 @@ without evidence.
   verified customer references, actual support/contact details, current legal
   documents, and security documentation approved by the security owner.
 
-### Likely objections and FAQ topics
+### Likely objections and Faq topics
 
 - Is this for roofing contractors specifically, or other trades too?
 - Does RoofX replace our website CMS, accounting platform, or phone system?
@@ -584,24 +584,24 @@ Recommended section order:
    security details when available.
 9. **Plans:** current backend-approved subscription information or a clear
    contact path.
-10. **FAQ:** address scope, AI, data, integrations, onboarding, and billing.
+10. **Faq:** address scope, AI, data, integrations, onboarding, and billing.
 11. **Final CTA:** repeat the organization registration action and include
-   support/legal links.
+    support/legal links.
 
 ## 9. Technical Overview
 
 ### Frontend stack
 
-| Layer | Technology |
-| --- | --- |
-| UI runtime | React 19, TypeScript 5.8 |
-| Build/dev server | Vite 7 |
-| Routing | React Router 7 |
-| Shared state | Redux Toolkit, Redux, React Redux, thunk middleware |
-| Component styling | Material UI 7, Emotion, shared custom theme |
-| Forms and validation | Formik and Yup |
-| API clients | Axios-based shared request layer; `fetch` for assistant streaming |
-| Data/UI utilities | FullCalendar, date-fns/Day.js, MUI X charts/date pickers, drag-and-drop, Video.js/HLS |
+| Layer                | Technology                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| UI runtime           | React 19, TypeScript 5.8                                                              |
+| Build/dev server     | Vite 7                                                                                |
+| Routing              | React Router 7                                                                        |
+| Shared state         | Redux Toolkit, Redux, React Redux, thunk middleware                                   |
+| Component styling    | Material UI 7, Emotion, shared custom theme                                           |
+| Forms and validation | Formik and Yup                                                                        |
+| API clients          | Axios-based shared request layer; `fetch` for assistant streaming                     |
+| Data/UI utilities    | FullCalendar, date-fns/Day.js, MUI X charts/date pickers, drag-and-drop, Video.js/HLS |
 
 ### Architecture
 
