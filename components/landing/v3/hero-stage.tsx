@@ -33,7 +33,7 @@ export type HeroStage = {
 
 export const heroStages: HeroStage[] = [
   {
-    word: "leads",
+    word: "Leads",
     label: "Lead",
     icon: UserPlus,
     prompt: "Which new lead should I call first?",
@@ -43,7 +43,7 @@ export const heroStages: HeroStage[] = [
     action: "Assigned to Jake · call booked",
   },
   {
-    word: "inspections",
+    word: "Inspections",
     label: "Inspect",
     icon: Camera,
     prompt: "Summarize the Miller roof inspection",
@@ -53,7 +53,7 @@ export const heroStages: HeroStage[] = [
     action: "Inspection report ready",
   },
   {
-    word: "proposals",
+    word: "Proposals",
     label: "Proposal",
     icon: FileText,
     prompt: "Draft a proposal for the Miller job",
@@ -63,7 +63,7 @@ export const heroStages: HeroStage[] = [
     action: "Sent for e-signature",
   },
   {
-    word: "scheduling",
+    word: "Scheduling",
     label: "Schedule",
     icon: CalendarDays,
     prompt: "When can we start the build?",
@@ -73,7 +73,7 @@ export const heroStages: HeroStage[] = [
     action: "Build booked on the calendar",
   },
   {
-    word: "crews",
+    word: "Crews",
     label: "Crew",
     icon: HardHat,
     prompt: "Who's free to run the Miller build?",
@@ -83,7 +83,7 @@ export const heroStages: HeroStage[] = [
     action: "Crew notified",
   },
   {
-    word: "training",
+    word: "Training",
     label: "Training",
     icon: GraduationCap,
     prompt: "Is our new hire ready for the site?",
@@ -93,7 +93,7 @@ export const heroStages: HeroStage[] = [
     action: "Final module assigned",
   },
   {
-    word: "payments",
+    word: "Payments",
     label: "Payment",
     icon: WalletCards,
     prompt: "Has the Miller deposit cleared?",

@@ -1,6 +1,5 @@
 import { HeaderV3 } from "@/components/landing/v3/header-v3"
 import { HeroV3 } from "@/components/landing/v3/hero-v3"
-import { SocialProofV3 } from "@/components/landing/v3/social-proof-v3"
 import { HomeFeaturesV3 } from "@/components/landing/v3/home-features-v3"
 import { RoofCopilotSection } from "@/components/landing/v3/roof-copilot-section"
 import { Home360Section } from "@/components/landing/v3/home-360-section"
@@ -20,7 +19,6 @@ export default function Home() {
       <HeaderV3 />
       <main className="flex-1 bg-(--page-bg)">
         <HeroV3 />
-        <SocialProofV3 />
         <HomeFeaturesV3 />
         <RoofCopilotSection />
         <PricingV3 compact />
