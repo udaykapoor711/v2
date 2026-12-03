@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-const questions = [
+const questions: { question: string; answer: string; href?: string }[] = [
   {
     question: "Who is RoofX built for?",
     answer: "RoofX is built for roofing contractors who want leads, projects, field work, and customer updates connected in one workspace.",
