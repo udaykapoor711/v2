@@ -64,7 +64,7 @@ export function PricingCompare() {
       <DotGridBackground glow={false} interactive={false} />
       <div className="mx-auto max-w-4xl">
         <h2 className="text-center text-3xl font-extrabold tracking-[-0.04em] text-navy-950 sm:text-5xl">Compare <span className="text-brand">plans.</span></h2>
-        <div className="mt-10 overflow-x-auto rounded-[24px] border border-navy-900/8 bg-white">
+        <div className="mt-10 overflow-x-auto rounded-[24px] border border-navy-900/8">
           <table className="w-full min-w-[520px] text-sm">
             <thead>
               <tr className="bg-[#F8F9FC] text-left">
