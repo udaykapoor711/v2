@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 
 export function HeaderV3() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -17,6 +19,13 @@ export function HeaderV3() {
   }, []);
 
   const headerLink = "text-navy-900 transition-colors hover:text-brand";
+  const mobileLinks = [
+    { label: "Features", href: "/features" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Roof Copilot / AI", href: "/roof-copilot" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
+  ];
 
   return (
     <header
@@ -83,8 +92,58 @@ export function HeaderV3() {
           >
             Get started
           </a>
+          <button
+            type="button"
+            className="-mr-2 grid size-10 place-items-center rounded-full text-navy-950 transition-colors hover:bg-navy-900/5 sm:hidden"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </nav>
       </div>
+      <nav
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        className={cn(
+          "fixed inset-x-0 top-20 bottom-0 overflow-y-auto border-t border-navy-900/10 bg-(--page-bg)/98 px-5 pt-8 pb-8 backdrop-blur-md transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:hidden",
+          menuOpen
+            ? "visible translate-y-0 opacity-100"
+            : "invisible -translate-y-2 pointer-events-none opacity-0",
+        )}
+      >
+          <div className="mx-auto grid max-w-7xl content-start gap-2">
+            {mobileLinks.map(({ label, href }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                tabIndex={menuOpen ? 0 : -1}
+                style={{ transitionDelay: menuOpen ? `${80 + mobileLinks.findIndex((link) => link.href === href) * 45}ms` : "0ms" }}
+                className={cn(
+                  "rounded-2xl px-4 py-4 text-xl font-semibold text-navy-950 transition-[opacity,transform,background-color] duration-300 ease-out hover:translate-x-1 hover:bg-navy-900/5 motion-reduce:transition-none",
+                  menuOpen ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+                )}
+              >
+                {label}
+              </Link>
+            ))}
+            <a
+              href={site.registerUrl}
+              tabIndex={menuOpen ? 0 : -1}
+              style={{ transitionDelay: menuOpen ? `${80 + mobileLinks.length * 45}ms` : "0ms" }}
+              className={cn(
+                "mt-5 rounded-full bg-brand px-5 py-4 text-center text-base font-semibold text-white transition-[opacity,transform,background-color] duration-300 ease-out hover:bg-brand-hover motion-reduce:transition-none",
+                menuOpen ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+              )}
+            >
+              Get started
+            </a>
+          </div>
+      </nav>
     </header>
   );
 }
