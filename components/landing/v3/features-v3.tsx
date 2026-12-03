@@ -14,6 +14,8 @@ import {
   CapabilityFlow,
   CapabilityIndex,
 } from "@/components/landing/v3/capabilities-sections";
+import { FeatureWorkflows } from "@/components/landing/v3/feature-workflows";
+import { site } from "@/lib/site";
 
 export function Features() {
   return (
@@ -178,6 +180,9 @@ export function Features() {
       <DotSection>
         <CapabilityFlow />
       </DotSection>
+      <DotSection className="py-20 sm:py-28">
+        <FeatureWorkflows />
+      </DotSection>
       <DotSection>
         <CapabilityBento />
       </DotSection>
@@ -189,19 +194,27 @@ export function Features() {
               Want to see how it fits your team?
             </p>
             <p className="mt-1 text-sm text-white/65">
-              Explore the platform or get started with RoofX.
+              Create your account, or see how Roof Copilot / AI helps along the way.
             </p>
           </div>
-          <Link
-            href="/roof-copilot"
-            className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
-          >
-            Explore RoofX AI{" "}
-            <ArrowRight
-              aria-hidden
-              className="size-4 transition-transform group-hover:translate-x-1"
-            />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/roof-copilot"
+              className="rounded-full px-4 py-3 text-sm font-semibold text-white/75 transition hover:text-white"
+            >
+              Explore Roof Copilot / AI
+            </Link>
+            <a
+              href={site.registerUrl}
+              className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover"
+            >
+              Get started{" "}
+              <ArrowRight
+                aria-hidden
+                className="size-4 transition-transform group-hover:translate-x-1"
+              />
+            </a>
+          </div>
         </div>
       </DotSection>
     </div>

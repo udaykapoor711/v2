@@ -63,7 +63,7 @@ export function RotatingProductWord() {
           )
         })}
       </span>
-      <span className="sr-only">leads, inspections, proposals, scheduling, crews, training, and payments</span>
+      <span className="sr-only">leads, inspections, proposals, scheduling, crews, change orders, and payments</span>
     </>
   )
 }

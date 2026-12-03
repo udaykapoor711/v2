@@ -47,6 +47,7 @@ const modules: Module[] = [
     summary: "Retail and insurance jobs, from first lead to signed proposal.",
     tools: [
       { icon: UserPlus, label: "Leads & customers" },
+      { icon: ShieldCheck, label: "Insurance leads & scopes" },
       { icon: FileSignature, label: "Estimates & e-sign proposals" },
       { icon: FilePen, label: "Change orders" },
       { icon: House, label: "Homeowner project link" },
@@ -60,6 +61,7 @@ const modules: Module[] = [
     tools: [
       { icon: Users, label: "Employees" },
       { icon: HardHat, label: "Subcontractor invites" },
+      { icon: Package, label: "Subcontractor job view" },
       { icon: ShieldCheck, label: "Roles & permissions" },
     ],
   },
@@ -87,11 +89,11 @@ const modules: Module[] = [
   {
     icon: ChartColumn,
     name: "Reports",
-    summary: "A clear view of how jobs, sales, and payments are moving.",
+    summary: "Dashboards that show how jobs, sales, and payments are moving.",
     tools: [
-      { icon: TrendingUp, label: "Sales & pipeline" },
-      { icon: FolderKanban, label: "Project status" },
-      { icon: WalletCards, label: "Payments" },
+      { icon: TrendingUp, label: "Pipeline overview" },
+      { icon: FolderKanban, label: "Active & scheduled jobs" },
+      { icon: WalletCards, label: "Payment status" },
     ],
   },
   {

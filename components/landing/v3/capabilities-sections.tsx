@@ -10,7 +10,6 @@ import {
   FileSignature,
   FilePen,
   FileText,
-  FolderKanban,
   GraduationCap,
   Hammer,
   HardHat,
@@ -142,100 +141,18 @@ function Tile({
   );
 }
 
-const pipeline = [
-  { stage: "Lead", count: 12, width: "w-full" },
-  { stage: "Inspection", count: 7, width: "w-[62%]" },
-  { stage: "Proposal", count: 9, width: "w-[74%]" },
-  { stage: "Production", count: 5, width: "w-[46%]" },
-  { stage: "Complete", count: 8, width: "w-[66%]" },
-];
-
-const week = [
-  { day: "Mon", events: ["bg-brand", "bg-[#2986A3]"] },
-  { day: "Tue", events: ["bg-[#258767]"] },
-  { day: "Wed", events: ["bg-brand", "bg-[#6E63C9]", "bg-[#2986A3]"] },
-  { day: "Thu", events: ["bg-[#6E63C9]"] },
-  { day: "Fri", events: ["bg-[#258767]", "bg-brand"] },
-];
-
-const team = [
-  { initials: "AM", name: "Alex Morgan", role: "Owner", tone: "bg-brand" },
-  {
-    initials: "JR",
-    name: "Jamie Reyes",
-    role: "Manager",
-    tone: "bg-[#2986A3]",
-  },
-  { initials: "SK", name: "Sam Kim", role: "Staff", tone: "bg-[#6E63C9]" },
-  {
-    initials: "PC",
-    name: "Peak Crew",
-    role: "Subcontractor",
-    tone: "bg-[#258767]",
-  },
-];
-
 export function CapabilityBento() {
   return (
     <div>
       <SectionHeading
         title={
           <>
-            Built around how{" "}
-            <span className="text-brand">roofing teams work.</span>
+            And everything{" "}
+            <span className="text-brand">around the job.</span>
           </>
         }
       />
-      <div className="mt-10 grid gap-4 md:grid-flow-dense md:grid-cols-2 lg:grid-cols-6">
-        <Tile
-          icon={FolderKanban}
-          title="Projects & sales"
-          body="Retail and insurance leads, estimates, and proposals in one pipeline."
-          className="md:col-span-2 lg:col-span-4"
-        >
-          <div className="space-y-2.5">
-            {pipeline.map(({ stage, count, width }) => (
-              <div key={stage} className="flex items-center gap-3">
-                <span className="w-20 shrink-0 text-xs font-semibold text-navy-900/55">
-                  {stage}
-                </span>
-                <span className="h-7 flex-1 rounded-lg bg-[#F6F5F1]">
-                  <span
-                    className={`flex h-full items-center justify-end rounded-lg bg-gradient-to-r from-brand/15 to-brand/35 pr-2.5 text-[11px] font-bold text-navy-950 transition-[width] duration-700 ${width}`}
-                  >
-                    {count}
-                  </span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </Tile>
-
-        <Tile
-          icon={CalendarDays}
-          title="Calendar & field"
-          body="Appointments, inspections, jobs, and tasks on one schedule."
-          className="lg:col-span-2"
-        >
-          <div className="grid grid-cols-5 gap-1.5">
-            {week.map(({ day, events }) => (
-              <div key={day} className="flex flex-col gap-1.5">
-                <span className="text-center text-[10px] font-bold text-navy-900/45">
-                  {day}
-                </span>
-                <div className="flex h-28 flex-col gap-1 rounded-lg bg-[#F6F5F1] p-1">
-                  {events.map((tone, i) => (
-                    <span
-                      key={i}
-                      className={`h-6 rounded-md ${tone} opacity-80`}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Tile>
-
+      <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Tile
           dark
           iconContent={
@@ -249,8 +166,8 @@ export function CapabilityBento() {
             />
           }
           title="Roof Copilot / AI"
-          body="Ask in plain language. Review every suggested action before it runs."
-          className="md:row-span-2 lg:col-span-2 lg:row-span-2"
+          body="Ask in plain language. Approve or cancel prepared actions before they run."
+          className="md:row-span-2"
         >
           <div className="space-y-3">
             <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-white/10 px-3.5 py-2.5 text-xs text-white/90">
@@ -295,7 +212,6 @@ export function CapabilityBento() {
           icon={WalletCards}
           title="Finance"
           body="Invoices, payments, and vendor bills tied to each job."
-          className="lg:col-span-2"
         >
           <div className="space-y-2">
             {[
@@ -343,7 +259,6 @@ export function CapabilityBento() {
           icon={House}
           title="Homeowner portal"
           body="Customers review options, sign, and follow their project."
-          className="lg:col-span-2"
         >
           <div className="rounded-2xl border border-navy-900/8 bg-[#F8F9FC] p-3">
             <div className="grid grid-cols-3 gap-1.5">
@@ -363,35 +278,10 @@ export function CapabilityBento() {
         </Tile>
 
         <Tile
-          icon={ShieldCheck}
-          title="Team & access"
-          body="Role-based workspaces for staff and subcontractors."
-          className="lg:col-span-2"
-        >
-          <div className="space-y-2">
-            {team.map(({ initials, name, role, tone }) => (
-              <div key={name} className="flex items-center gap-3">
-                <span
-                  className={`grid size-8 shrink-0 place-items-center rounded-full text-[10px] font-bold text-white ${tone}`}
-                >
-                  {initials}
-                </span>
-                <span className="text-sm font-semibold text-navy-950">
-                  {name}
-                </span>
-                <span className="ml-auto rounded-full bg-[#F6F5F1] px-2.5 py-1 text-[10px] font-bold text-navy-900/60">
-                  {role}
-                </span>
-              </div>
-            ))}
-          </div>
-        </Tile>
-
-        <Tile
           icon={GraduationCap}
           title="Team learning"
           body="Courses, assessments, and AI voice mock-call practice."
-          className="lg:col-span-2"
+          className="md:col-span-2"
         >
           <div className="space-y-3">
             {[
@@ -461,6 +351,10 @@ const extras: { icon: LucideIcon; label: string }[] = [
   { icon: HardHat, label: "Subcontractor portal" },
   { icon: Users, label: "Seat management" },
   { icon: Settings2, label: "Trade & material catalogs" },
+  { icon: Hammer, label: "Labor catalog" },
+  { icon: ShieldCheck, label: "Insurance providers" },
+  { icon: LayoutTemplate, label: "Customer message templates" },
+  { icon: ListChecks, label: "Task templates" },
   { icon: MapPin, label: "Google Maps addresses" },
   { icon: Phone, label: "Browser calling" },
   { icon: Mic, label: "Voice-to-text" },

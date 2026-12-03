@@ -78,9 +78,11 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Features such as Roof Copilot / AI and training tools may process the
-        content you submit to generate responses. Suggested actions are shown
-        for your review before they are carried out. Some AI and voice features
-        rely on trusted third-party providers that process data on our behalf.
+        content you submit to generate responses. When Roof Copilot / AI
+        prepares an action for you, such as creating an appointment, you can
+        approve or cancel it before it is carried out. Some AI and voice
+        features rely on trusted third-party providers that process data on our
+        behalf.
       </p>
     ),
   },

@@ -5,7 +5,6 @@ import {
   ArrowLeftRight,
   CalendarDays,
   Check,
-  ClipboardCheck,
   ClipboardList,
   FileSignature,
   FileSpreadsheet,

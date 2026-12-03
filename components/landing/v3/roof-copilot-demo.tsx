@@ -20,7 +20,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-type CardKind = "lead" | "slots" | "proposal" | "invoices" | "booked";
+type CardKind = "lead" | "slots" | "proposal" | "invoices" | "confirm" | "booked";
 type Message = {
   id: number;
   role: "user" | "copilot";
@@ -78,6 +78,7 @@ const prompts: Prompt[] = [
 const followUps: Record<CardKind | "none", string[]> = {
   lead: ["Schedule a visit", "Draft a proposal"],
   slots: [],
+  confirm: [],
   booked: ["Draft a proposal", "Check invoices"],
   proposal: ["Check invoices", "Schedule a visit"],
   invoices: ["Find lead Jordan Miller", "Draft a proposal"],
@@ -217,6 +218,46 @@ function InvoicesCard() {
   );
 }
 
+function ConfirmCard({
+  slot,
+  disabled,
+  onDecide,
+}: {
+  slot: string;
+  disabled: boolean;
+  onDecide: (approved: boolean) => void;
+}) {
+  return (
+    <div className="rounded-2xl border border-navy-900/8 bg-white p-3.5 shadow-sm">
+      <p className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-brand uppercase">
+        <Sparkles aria-hidden className="size-3" /> Needs your approval
+      </p>
+      <p className="mt-1.5 text-sm font-bold text-navy-950">Create appointment</p>
+      <p className="mt-0.5 text-[11px] text-navy-900/55">
+        Site visit · Jordan Miller · {slot}
+      </p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => onDecide(true)}
+          className="rounded-full bg-navy-950 py-2 text-xs font-semibold text-white transition hover:bg-navy-900 disabled:opacity-50"
+        >
+          Approve
+        </button>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => onDecide(false)}
+          className="rounded-full py-2 text-xs font-semibold text-navy-900/70 ring-1 ring-navy-900/15 transition hover:text-navy-950 disabled:opacity-50"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function BookedCard({ slot }: { slot: string }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-[#17965C]/20 bg-[#F3FBF6] p-3.5">
@@ -224,7 +265,7 @@ function BookedCard({ slot }: { slot: string }) {
       <div>
         <p className="text-sm font-bold text-navy-950">Site visit booked</p>
         <p className="mt-0.5 text-[11px] text-navy-900/60">
-          {slot} · Jordan Miller · Crew notified
+          {slot} · Jordan Miller · Added to the calendar
         </p>
       </div>
     </div>
@@ -365,10 +406,24 @@ export function RoofCopilotDemo() {
     if (stream) return;
     markInteracted();
     pushExchange(`Book ${slot}`, {
-      text: "Done. The visit is on the calendar and the assigned crew has been notified.",
-      card: "booked",
+      text: "I prepared the appointment. Approve it to add it to the calendar.",
+      card: "confirm",
       detail: slot,
     });
+  }
+
+  function decide(slot: string, approved: boolean) {
+    if (stream) return;
+    markInteracted();
+    pushExchange(
+      approved ? "Approve" : "Cancel",
+      approved
+        ? { text: "Booked. The site visit is on the calendar.", card: "booked", detail: slot }
+        : {
+            text: "Cancelled. Nothing was booked. Pick another time below.",
+            card: "slots",
+          },
+    );
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -493,7 +548,7 @@ export function RoofCopilotDemo() {
             </p>
           )}
           <p className="mt-auto pt-8 text-center text-xs leading-relaxed text-navy-900/40">
-            Your conversations stay in your RoofX workspace.
+            Pick up a recent conversation where you left off.
           </p>
         </div>
       ) : (
@@ -586,6 +641,13 @@ export function RoofCopilotDemo() {
                           {message.card === "lead" && <LeadCard />}
                           {message.card === "proposal" && <ProposalCard />}
                           {message.card === "invoices" && <InvoicesCard />}
+                          {message.card === "confirm" && (
+                            <ConfirmCard
+                              slot={message.detail ?? ""}
+                              disabled={Boolean(stream) || message.id !== lastMessage?.id}
+                              onDecide={(approved) => decide(message.detail ?? "", approved)}
+                            />
+                          )}
                           {message.card === "booked" && (
                             <BookedCard slot={message.detail ?? ""} />
                           )}

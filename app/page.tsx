@@ -1,6 +1,7 @@
 import { HeaderV3 } from "@/components/landing/v3/header-v3"
 import { HeroV3 } from "@/components/landing/v3/hero-v3"
 import { HomeFeaturesV3 } from "@/components/landing/v3/home-features-v3"
+import { HomeRolesV3 } from "@/components/landing/v3/home-roles-v3"
 import { RoofCopilotSection } from "@/components/landing/v3/roof-copilot-section"
 import { Home360Section } from "@/components/landing/v3/home-360-section"
 import { PricingV3 } from "@/components/landing/v3/pricing-v3"
@@ -21,6 +22,7 @@ export default function Home() {
         <HeroV3 />
         <HomeFeaturesV3 />
         <RoofCopilotSection />
+        <HomeRolesV3 />
         <PricingV3 compact />
         <Home360Section />
         <FaqSectionV3 showHeading />

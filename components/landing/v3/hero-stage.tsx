@@ -12,8 +12,8 @@ import {
 import {
   CalendarDays,
   Camera,
+  FilePen,
   FileText,
-  GraduationCap,
   HardHat,
   UserPlus,
   WalletCards,
@@ -38,19 +38,19 @@ export const heroStages: HeroStage[] = [
     icon: UserPlus,
     prompt: "Which new lead should I call first?",
     answer:
-      "Miller residence came in 12 min ago with storm damage on an insurance claim. Best odds to close today.",
-    chips: ["Website form", "Est. $18.4k"],
-    action: "Assigned to Jake · call booked",
+      "Miller residence came in 12 min ago: an insurance lead with storm damage, marked urgent.",
+    chips: ["Insurance lead", "Est. $18.4k"],
+    action: "Approved · assigned to Jake",
   },
   {
     word: "Inspections",
     label: "Inspect",
     icon: Camera,
-    prompt: "Summarize the Miller roof inspection",
+    prompt: "Is the Miller inspection done?",
     answer:
-      "32 photos reviewed. Hail damage on two slopes and three lifted shingles near the ridge.",
-    chips: ["28 squares", "6/12 pitch"],
-    action: "Inspection report ready",
+      "Yes. Jake completed the inspection checklist this morning and uploaded 32 photos to the job.",
+    chips: ["Checklist complete", "32 photos"],
+    action: "Inspection record opened",
   },
   {
     word: "Proposals",
@@ -58,9 +58,9 @@ export const heroStages: HeroStage[] = [
     icon: FileText,
     prompt: "Draft a proposal for the Miller job",
     answer:
-      "Full replacement with GAF Timberline HDZ in Charcoal, including tear-off and new underlayment.",
-    chips: ["Total $18,450", "Good · Better · Best"],
-    action: "Sent for e-signature",
+      "Drafted from your estimate template with three quote options. Review the scope and line items before it goes out.",
+    chips: ["Total $18,450", "3 quote options"],
+    action: "Approved · sent for e-signature",
   },
   {
     word: "Scheduling",
@@ -68,29 +68,29 @@ export const heroStages: HeroStage[] = [
     icon: CalendarDays,
     prompt: "When can we start the build?",
     answer:
-      "Thursday at 7:00 AM works. The forecast is clear and materials arrive Wednesday afternoon.",
-    chips: ["Thu · 7:00 AM", "0% rain"],
-    action: "Build booked on the calendar",
+      "Crew B is open Thursday at 7:00 AM. Want me to put the build on the calendar?",
+    chips: ["Thu · 7:00 AM", "Crew B"],
+    action: "Approved · build on the calendar",
   },
   {
     word: "Crews",
     label: "Crew",
     icon: HardHat,
-    prompt: "Who's free to run the Miller build?",
+    prompt: "Who's on the Miller build Thursday?",
     answer:
-      "Crew B has four roofers open Thursday. I added the gutter subcontractor for the afternoon.",
+      "Crew B has four roofers assigned, and Peak Gutters has the gutter work order for the afternoon.",
     chips: ["Crew B · 4 roofers", "1 subcontractor"],
-    action: "Crew notified",
+    action: "Job details opened",
   },
   {
-    word: "Training",
-    label: "Training",
-    icon: GraduationCap,
-    prompt: "Is our new hire ready for the site?",
+    word: "Changes",
+    label: "Change",
+    icon: FilePen,
+    prompt: "The homeowner wants gutter guards added",
     answer:
-      "Alex finished Safety 101 and Steep-slope basics. One module is left before Thursday.",
-    chips: ["2 of 3 modules", "Quiz 94%"],
-    action: "Final module assigned",
+      "I prepared a $640 change order for the Miller job. Review it before it goes to the homeowner to sign.",
+    chips: ["+$640", "Needs signature"],
+    action: "Approved · sent to homeowner",
   },
   {
     word: "Payments",
@@ -98,9 +98,9 @@ export const heroStages: HeroStage[] = [
     icon: WalletCards,
     prompt: "Has the Miller deposit cleared?",
     answer:
-      "Yes, the $5,535 deposit was received. The final invoice goes out when the job is completed.",
+      "Yes, the $5,535 deposit is recorded on the invoice. $12,915 is due when the job is complete.",
     chips: ["Deposit paid", "Balance $12,915"],
-    action: "Invoice updated",
+    action: "Invoice opened",
   },
 ];
 

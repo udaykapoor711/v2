@@ -2,44 +2,7 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-
-const categories = [
-  {
-    title: "About RoofX",
-    questions: [
-      {
-        question: "Who is RoofX built for?",
-        answer:
-          "RoofX is built for roofing contractors who want leads, projects, field work, and customer updates connected in one workspace.",
-      },
-      {
-        question: "What can I manage in RoofX?",
-        answer:
-          "The platform brings together lead management, inspections, proposals, scheduling, field operations, customer portals, invoices, and team learning.",
-      },
-    ],
-  },
-  {
-    title: "Roof Copilot / AI",
-    questions: [
-      {
-        question: "What is Roof Copilot / AI?",
-        answer:
-          "Roof Copilot / AI is an assistant for CRM work. It can help with contextual requests and present suggested actions. Available actions depend on your account and enabled workflows, so review suggestions before proceeding.",
-      },
-    ],
-  },
-  {
-    title: "Team & learning",
-    questions: [
-      {
-        question: "Does RoofX include training for my team?",
-        answer:
-          "Yes. The learning system supports course and module management, assessments, and a trainee learning experience.",
-      },
-    ],
-  },
-];
+import { faqCategories as categories } from "@/components/landing/v3/faq-data";
 
 export function FaqPageSection() {
   const [activeCategory, setActiveCategory] = useState(0);

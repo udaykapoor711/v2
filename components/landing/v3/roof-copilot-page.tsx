@@ -49,10 +49,10 @@ const features = [
   {
     number: "04",
     icon: BadgeDollarSign,
-    category: "FINANCE & COMPANY",
+    category: "FINANCE",
     title: "Stay on top of the details",
-    body: "Review invoice status, commission activity, and your organization details.",
-    modules: ["Invoices", "Commissions", "Organization"],
+    body: "Check invoice status and payments, and find the records behind them.",
+    modules: ["Invoices", "Payments"],
   },
 ];
 
