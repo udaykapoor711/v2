@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 
 export function HeaderV3() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -19,15 +21,22 @@ export function HeaderV3() {
   }, []);
 
   useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     if (!menuOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
     };
-  }, [menuOpen]);
+  }, [menuOpen, pathname]);
 
   const headerLink = "text-navy-900 transition-colors hover:text-brand";
   const mobileLinks = [
@@ -120,7 +129,7 @@ export function HeaderV3() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
         className={cn(
-          "fixed inset-x-0 top-20 bottom-0 overflow-y-auto border-t border-navy-900/10 bg-(--page-bg)/98 px-5 pt-8 pb-8 backdrop-blur-md transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:hidden",
+          "fixed inset-x-0 top-20 bottom-0 overscroll-contain overflow-y-auto border-t border-navy-900/10 bg-(--page-bg)/98 px-5 pt-8 pb-8 backdrop-blur-md transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:hidden",
           menuOpen
             ? "visible translate-y-0 opacity-100"
             : "invisible -translate-y-2 pointer-events-none opacity-0",
