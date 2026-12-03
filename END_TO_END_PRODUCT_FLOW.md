@@ -129,7 +129,7 @@ flowchart TD
 
   %% Copilot and other AI
   subgraph ai["AI assistance"]
-    adminHome --> copilot["Roof Copilot"]
+    adminHome --> copilot["Roof Copilot / AI"]
     managerHome --> copilot
     staffHome --> copilot
     copilot --> prompt["Prompt with optional page context, files, knowledge, or dictation"]

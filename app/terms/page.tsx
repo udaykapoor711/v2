@@ -1,12 +1,15 @@
-import type { Metadata } from "next"
-import Link from "next/link"
-import { LegalPage, type LegalSection } from "@/components/landing/v3/legal-page"
-import { site } from "@/lib/site"
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  LegalPage,
+  type LegalSection,
+} from "@/components/landing/v3/legal-page";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service — RoofX",
   description: "The terms that apply when you use RoofX.",
-}
+};
 
 const sections: LegalSection[] = [
   {
@@ -14,7 +17,10 @@ const sections: LegalSection[] = [
     title: "Acceptance of terms",
     body: (
       <p>
-        These terms govern your use of the {site.name} website and platform, provided by {site.legalName}. By creating an account or using the service, you agree to these terms. If you use {site.name} on behalf of a company, you confirm you are authorized to accept them for that company.
+        These terms govern your use of the {site.name} website and platform,
+        provided by {site.legalName}. By creating an account or using the
+        service, you agree to these terms. If you use {site.name} on behalf of a
+        company, you confirm you are authorized to accept them for that company.
       </p>
     ),
   },
@@ -23,9 +29,18 @@ const sections: LegalSection[] = [
     title: "Accounts and access",
     body: (
       <ul>
-        <li>You must provide accurate information and keep your login credentials secure.</li>
-        <li>Account owners are responsible for the employees and subcontractors they invite and the permissions they grant.</li>
-        <li>Let us know promptly if you suspect unauthorized access to your account.</li>
+        <li>
+          You must provide accurate information and keep your login credentials
+          secure.
+        </li>
+        <li>
+          Account owners are responsible for the employees and subcontractors
+          they invite and the permissions they grant.
+        </li>
+        <li>
+          Let us know promptly if you suspect unauthorized access to your
+          account.
+        </li>
       </ul>
     ),
   },
@@ -34,10 +49,22 @@ const sections: LegalSection[] = [
     title: "Subscriptions and billing",
     body: (
       <ul>
-        <li>Paid plans are billed in advance on a monthly or yearly basis, as selected at checkout.</li>
-        <li>Plans renew automatically until canceled. You can change or cancel your plan from your billing settings.</li>
-        <li>Fees are non-refundable except where required by law or stated otherwise in writing.</li>
-        <li>We may change pricing with advance notice; changes apply from your next billing period.</li>
+        <li>
+          Paid plans are billed in advance on a monthly or yearly basis, as
+          selected at checkout.
+        </li>
+        <li>
+          Plans renew automatically until canceled. You can change or cancel
+          your plan from your billing settings.
+        </li>
+        <li>
+          Fees are non-refundable except where required by law or stated
+          otherwise in writing.
+        </li>
+        <li>
+          We may change pricing with advance notice; changes apply from your
+          next billing period.
+        </li>
       </ul>
     ),
   },
@@ -46,7 +73,11 @@ const sections: LegalSection[] = [
     title: "Your data",
     body: (
       <p>
-        You keep ownership of the data you add to {site.name}. You grant us the rights needed to host, process, and display that data to provide the service. You are responsible for having the right to use any customer information you upload. See our <Link href="/privacy">Privacy Policy</Link> for details.
+        You keep ownership of the data you add to {site.name}. You grant us the
+        rights needed to host, process, and display that data to provide the
+        service. You are responsible for having the right to use any customer
+        information you upload. See our{" "}
+        <Link href="/privacy">Privacy Policy</Link> for details.
       </p>
     ),
   },
@@ -57,10 +88,21 @@ const sections: LegalSection[] = [
       <>
         <p>You agree not to:</p>
         <ul>
-          <li>Use the service for anything unlawful, harmful, or fraudulent.</li>
-          <li>Attempt to access accounts or data that are not yours, or disrupt the platform.</li>
-          <li>Reverse engineer, resell, or copy the service except as allowed by law.</li>
-          <li>Upload malicious code or content that infringes the rights of others.</li>
+          <li>
+            Use the service for anything unlawful, harmful, or fraudulent.
+          </li>
+          <li>
+            Attempt to access accounts or data that are not yours, or disrupt
+            the platform.
+          </li>
+          <li>
+            Reverse engineer, resell, or copy the service except as allowed by
+            law.
+          </li>
+          <li>
+            Upload malicious code or content that infringes the rights of
+            others.
+          </li>
         </ul>
       </>
     ),
@@ -70,7 +112,10 @@ const sections: LegalSection[] = [
     title: "AI features",
     body: (
       <p>
-        AI features, including Roof Copilot, provide suggestions that may be incomplete or inaccurate. Review responses and suggested actions before relying on them or confirming them. You remain responsible for decisions made using AI output.
+        AI features, including Roof Copilot / AI, provide suggestions that may
+        be incomplete or inaccurate. Review responses and suggested actions
+        before relying on them or confirming them. You remain responsible for
+        decisions made using AI output.
       </p>
     ),
   },
@@ -79,7 +124,10 @@ const sections: LegalSection[] = [
     title: "Service availability",
     body: (
       <p>
-        We work to keep {site.name} available and reliable, but the service is provided &ldquo;as is&rdquo; and may occasionally be interrupted for maintenance or reasons outside our control. Features may change as the product evolves.
+        We work to keep {site.name} available and reliable, but the service is
+        provided &ldquo;as is&rdquo; and may occasionally be interrupted for
+        maintenance or reasons outside our control. Features may change as the
+        product evolves.
       </p>
     ),
   },
@@ -88,7 +136,10 @@ const sections: LegalSection[] = [
     title: "Limitation of liability",
     body: (
       <p>
-        To the extent permitted by law, {site.legalName} is not liable for indirect, incidental, or consequential damages, or for lost profits or data. Our total liability for any claim is limited to the fees you paid in the twelve months before the claim.
+        To the extent permitted by law, {site.legalName} is not liable for
+        indirect, incidental, or consequential damages, or for lost profits or
+        data. Our total liability for any claim is limited to the fees you paid
+        in the twelve months before the claim.
       </p>
     ),
   },
@@ -97,7 +148,9 @@ const sections: LegalSection[] = [
     title: "Termination",
     body: (
       <p>
-        You may stop using {site.name} at any time. We may suspend or end access if these terms are violated or if required by law. On termination, you may request an export of your data within a reasonable period.
+        You may stop using {site.name} at any time. We may suspend or end access
+        if these terms are violated or if required by law. On termination, you
+        may request an export of your data within a reasonable period.
       </p>
     ),
   },
@@ -106,7 +159,10 @@ const sections: LegalSection[] = [
     title: "Changes to these terms",
     body: (
       <p>
-        We may update these terms from time to time. We will revise the &ldquo;Last updated&rdquo; date and give notice of material changes. Continued use after changes take effect means you accept the updated terms.
+        We may update these terms from time to time. We will revise the
+        &ldquo;Last updated&rdquo; date and give notice of material changes.
+        Continued use after changes take effect means you accept the updated
+        terms.
       </p>
     ),
   },
@@ -115,19 +171,25 @@ const sections: LegalSection[] = [
     title: "Contact",
     body: (
       <p>
-        Questions about these terms? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> or use our <Link href="/contact">contact page</Link>.
+        Questions about these terms? Email{" "}
+        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> or use
+        our <Link href="/contact">contact page</Link>.
       </p>
     ),
   },
-]
+];
 
 export default function TermsPage() {
   return (
     <LegalPage
       eyebrow="Legal"
-      title={<>Terms of <span className="text-brand">service.</span></>}
+      title={
+        <>
+          Terms of <span className="text-brand">service.</span>
+        </>
+      }
       description="The terms that apply when you use RoofX."
       sections={sections}
     />
-  )
+  );
 }

@@ -67,10 +67,7 @@ export function HeaderV3() {
             onDarkFooter ? "text-white" : "text-navy-900",
           )}
         >
-          <Link
-            href="/capabilities"
-            className={cn("hidden sm:block", headerLink)}
-          >
+          <Link href="/features" className={cn("hidden sm:block", headerLink)}>
             Features
           </Link>
           <Link href="/pricing" className={cn("hidden sm:block", headerLink)}>
@@ -80,7 +77,7 @@ export function HeaderV3() {
             href="/roof-copilot"
             className={cn("hidden lg:block", headerLink)}
           >
-            Roof Copilot
+            Roof Copilot / AI
           </Link>
           <Link href="/learning" className={cn("hidden lg:block", headerLink)}>
             Learning

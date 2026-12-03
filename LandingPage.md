@@ -59,7 +59,7 @@ websites or editorial content.
 | Customer-facing portals   | Homeowner proposal/change-order experiences and client views for projects, invoices, schedules, and warranties                                             | Implemented in frontend; public links and data authorization depend on backend                         |
 | Learning and training     | Course authoring/management, assessments, mock-call configuration, trainee courses, and trainee assessments                                                | Implemented in frontend; actual training content and assessment behavior depend on API                 |
 | Administration            | Company details, roles/permissions, supplier/material/labor catalogs, templates, operational workflow, payment schedules, and subscription/seat management | Implemented in frontend; settings and billing are API-dependent                                        |
-| AI assistance             | Roof Copilot chat, contextual CRM requests, action cards, conversation/activity history, attachments, knowledge-source cards, and voice-to-text input      | UI and API client implemented; AI runtime/model/tool behavior is backend-dependent                     |
+| AI assistance             | Roof Copilot / AI chat, contextual CRM requests, action cards, conversation/activity history, attachments, knowledge-source cards, and voice-to-text input | UI and API client implemented; AI runtime/model/tool behavior is backend-dependent                     |
 | Lead intelligence         | UI for an AI score, explanation, and recommended action from lead intelligence data                                                                        | API data is mapped/displayed; scoring model and availability are not in this repository                |
 
 ### Built-In LMS: A Separate Learning Workspace
@@ -69,7 +69,7 @@ distinct product area within the same frontend, not merely a CRM training
 record. The routes place staff-facing LMS tools under Resources and provide
 separate trainee-facing pages and dashboards.
 
-The LMS capabilities visible in the frontend include:
+The LMS features visible in the frontend include:
 
 - **For trainers/content creators:** manage courses, create course content,
   configure assessments, and set up mock-call activities.
@@ -110,7 +110,7 @@ contractor-operations problems:
   frontend includes dedicated customer/homeowner and subcontractor routes for
   selected project, proposal, change-order, invoice, work-order, and profile
   workflows.
-- Repetitive record lookup and follow-up can consume staff time. Roof Copilot
+- Repetitive record lookup and follow-up can consume staff time. Roof Copilot / AI
   provides a conversational entry point for selected CRM tasks, while lead
   intelligence data can surface scores and suggested next actions.
 
@@ -120,7 +120,7 @@ documented in this repository.
 
 ### AI and the product's potential USP
 
-The clearest differentiated capability in the frontend is **Roof Copilot**: an
+The clearest differentiated capability in the frontend is **Roof Copilot / AI**: an
 authenticated, floating CRM assistant that can use page context, stream
 responses, return structured business-record cards, and prepare actions for
 user review. Lead records can also display AI intelligence supplied by the
@@ -173,7 +173,7 @@ are no customer interviews or usage analytics in this repository.
 
 ### Implemented AI-facing experiences
 
-1. **Roof Copilot chat**
+1. **Roof Copilot / AI chat**
    - Mounted for authenticated users on eligible routes; hidden on routes marked
      to suppress it.
    - Starter prompts include finding a lead, scheduling a visit, drafting a
@@ -224,7 +224,7 @@ are no customer interviews or usage analytics in this repository.
 
 ```text
 Authenticated user
-  -> Open Roof Copilot from an eligible CRM page
+  -> Open Roof Copilot / AI from an eligible CRM page
   -> Optionally use page/record context, attach files, or select a knowledge source
   -> Type a request or dictate text
   -> Backend streams assistant response and structured cards
@@ -363,7 +363,7 @@ product naming before designing the landing page.
   drawers, uploaders, progress indicators, navigation, charts, and reusable
   CRM-specific controls.
 - Layouts use Material UI responsive breakpoints and selected custom responsive
-  helpers. Roof Copilot explicitly adjusts its floating button and panel size
+  helpers. Roof Copilot / AI explicitly adjusts its floating button and panel size
   for viewport width and height.
 - Icons are predominantly Material UI icons with project SVG assets.
 - No formal motion/animation system was found. Do not promise a product-wide
@@ -389,15 +389,15 @@ No competitor research or named comparison is present in the repository. The
 following is a category-level positioning guide, not a verified market
 comparison.
 
-| Capability                        | Traditional website CMS                  | RoofX frontend evidence                                                            |
-| --------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
-| Public website/page authoring     | Common CMS purpose                       | Not evidenced                                                                      |
-| Editorial content workflow        | Common CMS purpose                       | Not the primary product workflow                                                   |
-| Contractor CRM records            | Usually requires extensions/integrations | Leads, customers, appointments, proposals, jobs, invoices, and related modules     |
-| Field operations and workforce    | Often outside a CMS                      | Scheduling, work orders, tasks, subcontractor and staff experiences                |
-| Homeowner/client project views    | Often custom-built                       | Dedicated customer/homeowner routes are present                                    |
-| Conversational AI over operations | Varies by platform                       | Roof Copilot interface is present; backend AI/tooling is not included in this repo |
-| Lead scoring/intelligence         | Not a core CMS function                  | UI consumes AI-related lead fields from the API                                    |
+| Capability                        | Traditional website CMS                  | RoofX frontend evidence                                                                 |
+| --------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| Public website/page authoring     | Common CMS purpose                       | Not evidenced                                                                           |
+| Editorial content workflow        | Common CMS purpose                       | Not the primary product workflow                                                        |
+| Contractor CRM records            | Usually requires extensions/integrations | Leads, customers, appointments, proposals, jobs, invoices, and related modules          |
+| Field operations and workforce    | Often outside a CMS                      | Scheduling, work orders, tasks, subcontractor and staff experiences                     |
+| Homeowner/client project views    | Often custom-built                       | Dedicated customer/homeowner routes are present                                         |
+| Conversational AI over operations | Varies by platform                       | Roof Copilot / AI interface is present; backend AI/tooling is not included in this repo |
+| Lead scoring/intelligence         | Not a core CMS function                  | UI consumes AI-related lead fields from the API                                         |
 
 The strongest defensible differentiation is **vertical workflow breadth**:
 the software is organized around contractor/roofing operations rather than
@@ -504,7 +504,7 @@ organization sign-ups or another confirmed sales-intake action.
 **Suggested core message:** "Run roofing jobs from first lead to final
 invoice - with your team, customers, and field work connected in one CRM."
 
-**Supporting AI message:** "Ask Roof Copilot to find records and help move CRM
+**Supporting AI message:** "Ask Roof Copilot / AI to find records and help move CRM
 work forward." Keep it secondary to the operational value until the team can
 demonstrate the live assistant and confirm its available actions.
 
@@ -514,7 +514,7 @@ demonstrate the live assistant and confirm its available actions.
    scheduled job -> invoice/customer follow-through.
 2. Highlight practical team coordination: calendars, job schedules, tasks,
    work orders, checklists, subcontractors, and customer-facing project views.
-3. Present Roof Copilot as contextual assistance for CRM work, with visible
+3. Present Roof Copilot / AI as contextual assistance for CRM work, with visible
    review/approval where a prepared action requires it.
 4. Include proposal and homeowner experiences, as these make the product's
    roofing workflow tangible.
@@ -522,7 +522,7 @@ demonstrate the live assistant and confirm its available actions.
    assessments, mock-call activities, and the trainee experience. Position it as
    integrated team enablement, not as an AI feature or public course marketplace.
 6. Cover role-based access and plan/seat administration as supporting
-   capabilities.
+   features.
 
 Translate features into customer outcomes carefully: less switching between
 tools, clearer handoffs, and easier project communication are reasonable
@@ -546,7 +546,7 @@ without evidence.
 
 - Is this for roofing contractors specifically, or other trades too?
 - Does RoofX replace our website CMS, accounting platform, or phone system?
-- Which workflows can Roof Copilot actually perform, and what requires
+- Which workflows can Roof Copilot / AI actually perform, and what requires
   approval?
 - Which AI model/provider processes prompts, recordings, and attachments?
 - How are homeowner, employee, and subcontractor records protected?
@@ -570,13 +570,13 @@ Recommended section order:
 1. **Hero:** contractor-specific outcome, product screenshot, primary CTA.
 2. **Problem:** fragmented lead, estimate, schedule, and customer workflows.
 3. **Workflow overview:** show lead-to-job lifecycle with real UI.
-4. **Core capabilities:** CRM, proposals, scheduling/field work, customer
+4. **Core features:** CRM, proposals, scheduling/field work, customer
    portals, workforce and finance.
 5. **Built-in LMS:** a dedicated learning section for course creation,
    assessments, mock-call activities, and the trainee experience. Show how it
    complements workforce operations without implying every CRM account has it
    enabled.
-6. **Roof Copilot:** concrete prompts, contextual record lookup, action review,
+6. **Roof Copilot / AI:** concrete prompts, contextual record lookup, action review,
    and transparent AI boundaries.
 7. **Role-based experiences:** owner/office, field team, subcontractor, and
    homeowner/client.
@@ -615,7 +615,7 @@ Browser SPA
       - VITE_API_URL -> RoofX backend
       - Stripe checkout redirect / billing API
       - Telnyx WebRTC client
-      - Google Maps / browser speech capabilities
+      - Google Maps / browser speech features
 ```
 
 The backend is external to this repository. Authentication, business records,

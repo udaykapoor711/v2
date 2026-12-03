@@ -20,7 +20,7 @@ export default function FaqPage() {
               Questions, <span className="text-brand">answered.</span>
             </>
           }
-          description="A few quick answers about RoofX, its roofing workflows, and Roof Copilot."
+          description="A few quick answers about RoofX, its roofing workflows, and Roof Copilot / AI."
         />
         <FaqSectionV3 />
       </main>

@@ -6,8 +6,8 @@ import { site } from "@/lib/site";
 const COPYRIGHT_YEAR = 2026;
 
 const productLinks = [
-  { label: "Features", href: "/capabilities" },
-  { label: "Roof Copilot", href: "/roof-copilot" },
+  { label: "Features", href: "/features" },
+  { label: "Roof Copilot / AI", href: "/roof-copilot" },
   { label: "Learning", href: "/learning" },
   { label: "Pricing", href: "/pricing" },
   { label: "Faq", href: "/faq" },
@@ -156,7 +156,10 @@ export function FooterV3() {
         >
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p>© {COPYRIGHT_YEAR} RoofX. All rights reserved.</p>
-            <Link href="/privacy" className="transition-colors hover:text-white">
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-white"
+            >
               Privacy
             </Link>
             <Link href="/terms" className="transition-colors hover:text-white">

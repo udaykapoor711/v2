@@ -13,6 +13,6 @@ export const site = {
 export const navLinks = [
   { label: "Features", href: "#features" },
   { label: "Training", href: "#lms" },
-  { label: "Roof Copilot", href: "#copilot" },
+  { label: "Roof Copilot / AI", href: "#copilot" },
   { label: "Faq", href: "#faq" },
 ];
