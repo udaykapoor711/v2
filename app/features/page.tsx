@@ -9,7 +9,7 @@ export default function CapabilitiesPage() {
   return (
     <>
       <HeaderV3 />
-      <main className="flex-1 bg-[#FCEFE4] pt-20">
+      <main className="flex-1 bg-cream pt-20">
         <Features />
       </main>
       <FooterV3 />

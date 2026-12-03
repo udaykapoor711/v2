@@ -1,21 +1,35 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { heroStages, useHeroStage } from "@/components/landing/v3/hero-stage"
 
-const words = ["leads", "inspections", "proposals", "scheduling", "crews", "training", "payments"]
+const words = heroStages.map((stage) => stage.word)
 
 export function RotatingProductWord() {
-  const [activeWord, setActiveWord] = useState(0)
+  const heroStage = useHeroStage()
+  const [ownWord, setOwnWord] = useState(0)
   const [isVisible, setIsVisible] = useState(true)
+  const [previous, setPrevious] = useState<number | null>(null)
+  const [tracked, setTracked] = useState(heroStage?.stage ?? 0)
+
+  // Inside the hero, follow the Copilot timeline; elsewhere rotate on our own.
+  const synced = heroStage !== null
+  const activeWord = synced ? heroStage.stage : ownWord
+
+  if (synced && heroStage.stage !== tracked) {
+    setPrevious(tracked)
+    setTracked(heroStage.stage)
+  }
 
   useEffect(() => {
+    if (synced) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     let fadeTimeout: number | undefined
     const interval = window.setInterval(() => {
       setIsVisible(false)
       fadeTimeout = window.setTimeout(() => {
-        setActiveWord((current) => (current + 1) % words.length)
+        setOwnWord((current) => (current + 1) % words.length)
         setIsVisible(true)
       }, 220)
     }, 2100)
@@ -24,7 +38,7 @@ export function RotatingProductWord() {
       window.clearInterval(interval)
       if (fadeTimeout !== undefined) window.clearTimeout(fadeTimeout)
     }
-  }, [])
+  }, [synced])
 
   return (
     <>
@@ -33,15 +47,15 @@ export function RotatingProductWord() {
           {words.reduce((longest, word) => (word.length > longest.length ? word : longest), "")}
         </span>
         {words.map((word, i) => {
-          const active = i === activeWord && isVisible
-          const incoming = i === activeWord && !isVisible
+          const active = i === activeWord && (synced || isVisible)
+          const leaving = synced ? i === previous && !active : i !== activeWord
           return (
             <span
               key={word}
               className="col-start-1 row-start-1 whitespace-nowrap motion-safe:transition-[opacity,transform] motion-safe:duration-300 motion-safe:ease-in-out"
               style={{
                 opacity: active ? 1 : 0,
-                transform: active ? "translateY(0)" : incoming ? "translateY(0.2em)" : "translateY(-0.2em)",
+                transform: active ? "translateY(0)" : leaving ? "translateY(-0.2em)" : "translateY(0.2em)",
               }}
             >
               {word}

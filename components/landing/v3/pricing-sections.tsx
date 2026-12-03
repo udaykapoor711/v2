@@ -200,7 +200,7 @@ const faqs = [
 
 export function PricingFaq() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#F8F9FC] px-5 py-16 sm:px-8 sm:py-24">
+    <section className="relative isolate overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-24">
       <DotGridBackground glow={false} interactive={false} />
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
@@ -249,7 +249,7 @@ export function PricingFaq() {
 
 export function PricingCta({ registerUrl }: { registerUrl: string }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#F8F9FC] px-5 pb-20 sm:px-8 sm:pb-28">
+    <section className="relative isolate overflow-hidden bg-white px-5 pb-20 sm:px-8 sm:pb-28">
       <DotGridBackground glow={false} interactive={false} />
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-navy-950 px-6 py-12 text-center text-white sm:px-12 sm:py-16">
         <div

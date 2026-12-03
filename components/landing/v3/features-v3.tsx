@@ -18,7 +18,7 @@ import {
 export function Features() {
   return (
     <div id="features" className="scroll-mt-20">
-      <section data-bg="#FCEFE4" className="relative isolate overflow-hidden">
+      <section data-bg="#F6F5F1" className="relative isolate overflow-hidden bg-cream">
         <DotGridBackground />
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="relative grid items-center gap-12 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:pb-24">
@@ -217,7 +217,7 @@ function DotSection({
 }) {
   return (
     <section
-      className={`relative isolate overflow-hidden px-5 sm:px-8 ${className}`}
+      className={`relative isolate overflow-hidden bg-white px-5 sm:px-8 ${className}`}
     >
       <DotGridBackground glow={false} interactive={false} />
       <div className="mx-auto max-w-7xl">{children}</div>

@@ -31,7 +31,7 @@ export function FooterV3() {
   return (
     <footer
       data-site-footer
-      data-bg="#001338"
+      data-bg="#00235A"
       className="relative bg-navy-950 text-white"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">

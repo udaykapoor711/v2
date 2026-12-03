@@ -8,11 +8,12 @@ type PageHeroV3Props = {
   actions?: ReactNode
   aside?: ReactNode
   id?: string
+  backgroundClassName?: string
 }
 
-export function PageHeroV3({ eyebrow, title, description, actions, aside, id }: PageHeroV3Props) {
+export function PageHeroV3({ eyebrow, title, description, actions, aside, id, backgroundClassName = "bg-cream" }: PageHeroV3Props) {
   return (
-    <section id={id} className="relative isolate overflow-hidden bg-cream px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20">
+    <section id={id} className={`relative isolate overflow-hidden ${backgroundClassName} px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20`}>
       <DotGridBackground />
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div className="max-w-3xl">

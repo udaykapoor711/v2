@@ -8,7 +8,6 @@ import { site } from "@/lib/site";
 
 export function HeaderV3() {
   const [scrolled, setScrolled] = useState(false);
-  const [onDarkFooter, setOnDarkFooter] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -17,34 +16,15 @@ export function HeaderV3() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const footer = document.querySelector<HTMLElement>("[data-site-footer]");
-    if (!footer) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setOnDarkFooter(entry.isIntersecting),
-      { threshold: 0 },
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
-  }, []);
-
-  const headerLink = cn(
-    "transition-colors",
-    onDarkFooter
-      ? "text-white/90 hover:text-white"
-      : "text-navy-900 hover:text-brand",
-  );
+  const headerLink = "text-navy-900 transition-colors hover:text-brand";
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
-        onDarkFooter
-          ? "border-white/10 bg-navy-950/90 text-white backdrop-blur-md"
-          : scrolled
-            ? "border-navy-900/10 bg-(--page-bg)/85 backdrop-blur-md"
-            : "border-transparent bg-transparent",
+        scrolled
+          ? "border-navy-900/10 bg-(--page-bg)/85 backdrop-blur-md"
+          : "border-transparent bg-transparent",
       )}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -55,16 +35,13 @@ export function HeaderV3() {
             width={240}
             height={56}
             preload
-            className={cn(
-              "h-9 w-auto transition-[filter] duration-300",
-              onDarkFooter && "brightness-0 invert",
-            )}
+            className="h-9 w-auto transition-[filter] duration-300"
           />
         </Link>
         <nav
           className={cn(
             "flex items-center gap-5 text-sm font-medium sm:gap-7",
-            onDarkFooter ? "text-white" : "text-navy-900",
+            "text-navy-900",
           )}
         >
           <Link href="/features" className={cn("hidden sm:block", headerLink)}>
