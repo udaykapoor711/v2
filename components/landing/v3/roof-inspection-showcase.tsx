@@ -38,7 +38,7 @@ export function RoofInspectionShowcase() {
           </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[1000px]">
+        <div className="relative mx-auto w-full max-w-[760px]">
           <div
             aria-hidden
             className="absolute -inset-6 rounded-[36px] bg-[radial-gradient(ellipse,rgb(243_112_33/0.14),transparent_70%)] blur-2xl"

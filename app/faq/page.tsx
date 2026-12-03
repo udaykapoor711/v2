@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HeaderV3 } from "@/components/landing/v3/header-v3";
 import { FooterV3 } from "@/components/landing/v3/footer-v3";
 import { PageHeroV3 } from "@/components/landing/v3/page-hero-v3";
-import { FaqSectionV3 } from "@/components/landing/v3/faq-section-v3";
+import { FaqPageSection } from "@/components/landing/v3/faq-page-section";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions — RoofX",
@@ -17,12 +17,12 @@ export default function FaqPage() {
           eyebrow="RoofX Faq"
           title={
             <>
-              Questions, <span className="text-brand">answered.</span>
+              Top Frequently Asked <span className="text-brand">Questions</span>
             </>
           }
-          description="A few quick answers about RoofX, its roofing workflows, and Roof Copilot / AI."
+          description="From roofing workflows to AI assistance, find answers to common questions about RoofX below."
         />
-        <FaqSectionV3 />
+        <FaqPageSection />
       </main>
       <FooterV3 />
     </>

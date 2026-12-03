@@ -8,7 +8,7 @@ const COPYRIGHT_YEAR = 2026;
 const productLinks = [
   { label: "Features", href: "/features" },
   { label: "Roof Copilot / AI", href: "/roof-copilot" },
-  { label: "Learning", href: "/learning" },
+  // { label: "Learning", href: "/learning" },
   { label: "Pricing", href: "/pricing" },
   { label: "Faq", href: "/faq" },
 ];

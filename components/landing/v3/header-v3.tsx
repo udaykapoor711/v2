@@ -79,9 +79,9 @@ export function HeaderV3() {
           >
             Roof Copilot / AI
           </Link>
-          <Link href="/learning" className={cn("hidden lg:block", headerLink)}>
+          {/* <Link href="/learning" className={cn("hidden lg:block", headerLink)}>
             Learning
-          </Link>
+          </Link> */}
           <Link href="/faq" className={cn("hidden xl:block", headerLink)}>
             Faq
           </Link>
