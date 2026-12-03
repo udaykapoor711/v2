@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
@@ -12,6 +13,11 @@ export function HeaderV3() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -48,6 +54,7 @@ export function HeaderV3() {
   ];
 
   return (
+    <>
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
@@ -124,12 +131,13 @@ export function HeaderV3() {
           </button>
         </nav>
       </div>
-      <nav
+    </header>
+    {mounted && createPortal(<nav
         id="mobile-navigation"
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
         className={cn(
-          "fixed inset-x-0 top-20 bottom-0 overscroll-contain overflow-y-auto border-t border-navy-900/10 bg-(--page-bg)/98 px-5 pt-8 pb-8 backdrop-blur-md transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:hidden",
+          "fixed inset-x-0 top-20 bottom-0 z-[60] overscroll-contain overflow-y-auto border-t border-navy-900/10 bg-(--page-bg)/98 px-5 pt-8 pb-8 backdrop-blur-md transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:hidden",
           menuOpen
             ? "visible translate-y-0 opacity-100"
             : "invisible -translate-y-2 pointer-events-none opacity-0",
@@ -163,7 +171,7 @@ export function HeaderV3() {
               Get started
             </a>
           </div>
-      </nav>
-    </header>
+      </nav>, document.body)}
+    </>
   );
 }
