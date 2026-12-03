@@ -18,6 +18,17 @@ export function HeaderV3() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
   const headerLink = "text-navy-900 transition-colors hover:text-brand";
   const mobileLinks = [
     { label: "Features", href: "/features" },
